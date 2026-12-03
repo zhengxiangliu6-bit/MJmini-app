@@ -1,0 +1,44 @@
+<!-- pages/index/index.wxml -->
+<view class="page-container">
+  <!-- 1. [结构统一] 标准的自定义顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack">
+      <view class="back-btn"></view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">拍摄反应后的模条</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. [核心改动] 相机区域，作为可伸缩的主体内容 -->
+  <view class="camera-area">
+    <!-- 相机画面作为背景 -->
+    <camera 
+      device-position="back" 
+      flash="{{flash}}" 
+      binderror="handleCameraError" 
+      class="camera-feed">
+    </camera>
+    <!-- 对焦框作为覆盖物 -->
+    <view class="camera-overlay">
+      <view class="guide-frame">
+        <view class="focus-frame">
+          <view class="corner top-left"></view>
+          <view class="corner top-right"></view>
+          <view class="corner bottom-left"></view>
+          <view class="corner bottom-right"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. [结构统一] 标准的底部控制栏 -->
+  <view class="control-bar">
+    <view class="flash-btn {{flash === 'torch' ? 'flash-on-active' : ''}}" bindtap="toggleFlash"></view>
+    <view class="shutter-btn-wrapper" bindtap="takePhoto">
+      <view class="shutter-btn-inner"></view>
+    </view>
+    <view class="placeholder"></view>
+  </view>
+</view>

@@ -1,0 +1,78 @@
+<!-- pages/edit_member/edit_member.wxml -->
+<view class="page-container">
+  <!-- 1. [核心] 使用标准化的自定义顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack">
+      <view class="back-btn"></view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">编辑用户资料</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. [核心] 可滚动的主内容区域 -->
+  <scroll-view scroll-y="true" class="main-content">
+    <view class="scroll-wrapper">
+      <view class="form-wrapper">
+        <!-- 姓名 -->
+        <view class="form-item">
+          <text class="label">姓名</text>
+          <input class="input" placeholder="请输入姓名" value="{{formData.name}}" bindinput="onFieldChange" data-field="name"/>
+        </view>
+
+        <!-- 别名 -->
+        <view class="form-item">
+          <text class="label">别名</text>
+          <input class="input" placeholder="家人对TA的称呼" value="{{formData.alias}}" bindinput="onFieldChange" data-field="alias"/>
+        </view>
+
+        <!-- 性别 -->
+        <view class="form-item">
+          <text class="label">性别</text>
+          <radio-group class="gender-group" bindchange="onFieldChange" data-field="gender">
+            <label class="gender-label"><radio class="gender-radio" value="男" checked="{{formData.gender === '男'}}"/>男</label>
+            <label class="gender-label"><radio class="gender-radio" value="女" checked="{{formData.gender === '女'}}"/>女</label>
+          </radio-group>
+        </view>
+
+        <!-- 关系 -->
+        <view class="form-item">
+          <text class="label">关系</text>
+          <picker class="input picker" bindchange="onRelationChange" value="{{relationOptionsIndex}}" range="{{relationOptions}}" range-key="label">
+            <view class="picker-display {{!currentRelationLabel ? 'placeholder' : ''}}">{{currentRelationLabel || '请选择'}}</view>
+          </picker>
+        </view>
+
+        <!-- 手机号 -->
+        <view class="form-item">
+          <text class="label">手机号</text>
+          <input class="input" type="number" placeholder="选填，方便成员登录认领" value="{{formData.phone}}" bindinput="onFieldChange" data-field="phone"/>
+        </view>
+
+        <!-- 出生日期 -->
+        <view class="form-item">
+          <text class="label">出生日期</text>
+          <picker mode="date" value="{{formData.birth_date}}" bindchange="onFieldChange" data-field="birth_date">
+            <view class="input picker {{!formData.birth_date ? 'placeholder' : ''}}">{{formData.birth_date || '请选择日期'}}</view>
+          </picker>
+        </view>
+
+        <!-- 常住地 -->
+        <view class="form-item">
+          <text class="label">常住地</text>
+          <picker mode="region" value="{{[formData.province, formData.city, formData.district]}}" bindchange="onRegionChange">
+            <view class="input picker {{!formData.province ? 'placeholder' : ''}}">
+              {{formData.province ? formData.province + '-' + formData.city + '-' + formData.district : '请选择省市区'}}
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 3. [核心] 固定的底部提交区域 -->
+  <view class="footer">
+    <button class="submit-btn" bindtap="submitProfile">保存</button>
+  </view>
+</view>

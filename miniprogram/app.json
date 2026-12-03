@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/first_page/first_page",
+    "pages/index/index",
+    "pages/personal-info/personal-info",
+    "pages/test-results/test-results",
+    "pages/logs/logs",
+    "pages/history/history",
+    "pages/operation_steps/operation_steps",
+    "pages/camera_guide/camera_guide",
+    "pages/manual_input/manual_input",
+    "pages/my_profile/my_profile",
+    "pages/family_management/family_management",
+    "pages/edit_profile/edit_profile",
+    "pages/test_analysis/analyiss",
+    "pages/testtest/testtest",
+    "pages/edit_member/edit_member",
+    "pages/member_select/member_select",
+    "pages/demo_monitor/demo_monitor",
+    "pages/demo_report/demo_report",
+    "pages/all_detection/all_detection",
+    "pages/record_blood_pressure/record_blood_pressure",
+    "pages/record_blood_sugar/record_blood_sugar",
+    "pages/index_page/index_page",
+    "pages/ocr_camera/ocr_camera",
+    "pages/record_weight/record_weight",
+    "pages/record_child_growth/record_child_growth"
+  ],
+  "permission": {
+    "scope.camera": {
+      "desc": "您的相机将用于拍摄检测条以进行分析"
+    },
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于自动填充常住地区"
+    }
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "问彻检测智能识别",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "lazyCodeLoading": "requiredComponents",
+  "__usePrivacyCheck__": true,
+  "tabBar": {
+    "custom": true,
+    "color": "#8a8a8a",
+    "selectedColor": "#3B82F6",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index_page/index_page",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/first_page/first_page",
+        "text": "检测分析"
+      },
+      {
+        "pagePath": "pages/my_profile/my_profile",
+        "text": "个人中心"
+      }
+    ]
+  }
+}

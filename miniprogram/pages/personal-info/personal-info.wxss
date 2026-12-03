@@ -1,0 +1,114 @@
+/* pages/personal-info/personal-info.wxss */
+
+/* ================== 全局与布局 ================== */
+page, .page-container {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  font-family: -apple-system, sans-serif;
+  
+  /* [核心] 页面容器使用 Flexbox 垂直布局 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================== 【标准】自定义导航栏样式 ================== */
+.custom-nav {
+  flex-shrink: 0; 
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  background-color: #00b9b3;
+  color: #fff;
+  z-index: 100;
+  /*padding-top: env(safe-area-inset-top);*/
+}
+.nav-left, .nav-right, .nav-center { height: 90rpx; display: flex; align-items: center; }
+.nav-left, .nav-right { width: 60rpx; }
+.nav-left { justify-content: flex-start; }
+.nav-center { flex: 1; justify-content: center; }
+.nav-title { font-size: 34rpx; font-weight: bold; }
+.back-btn {
+  width: 50rpx; height: 50rpx; background-color: #fff;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m15 18-6-6 6-6' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;
+}
+
+/* ================== 主要内容区 ================== */
+.main-content {
+  /* [核心] 占据所有剩余空间 */
+  flex: 1;
+  height: 0; /* 配合flex:1解决滚动兼容性问题 */
+}
+.scroll-wrapper {
+  /* 为滚动内容提供内边距 */
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+/* 表单卡片样式 (保持不变) */
+.card { background-color: #fff; border-radius: 24rpx; padding: 12rpx 40rpx; box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.05); }
+.form-item { padding: 32rpx 0; border-bottom: 1rpx solid #f1f1f1; }
+.card .form-item:last-child { border-bottom: none; }
+.label { display: block; font-size: 30rpx; color: #333; margin-bottom: 20rpx; }
+.input { width: 100%; height: 88rpx; border: 1rpx solid #e5e5e5; border-radius: 12rpx; padding: 0 24rpx; box-sizing: border-box; font-size: 30rpx; background-color: #f8f9fa; }
+.picker { line-height: 88rpx; color: #333; }
+/* 性别按钮组 */
+.gender-group { display: flex; gap: 24rpx; }
+.gender-btn { flex: 1; height: 80rpx; display: flex; justify-content: center; align-items: center; border-radius: 12rpx; border: 1rpx solid #e5e5e5; background-color: #fff; color: #333; font-size: 30rpx; transition: all 0.2s ease; }
+.gender-btn.active { background-color: #00b9b3; color: #ffffff; border-color: #00b9b3; }
+/* 常住地 */
+.label-group { display: flex; justify-content: space-between; align-items: center; }
+.location-btn { display: flex; align-items: center; color: #3B82F6; }
+.location-icon {
+  width: 32rpx; height: 32rpx; margin-right: 8rpx; background-color: #3B82F6;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;
+}
+.location-text { font-size: 26rpx; }
+
+/* ================== 底部操作区 ================== */
+.footer {
+  /* [核心] 高度固定，不被压缩 */
+  flex-shrink: 0;
+  padding: 24rpx 32rpx;
+  background-color: #fff;
+  border-top: 1rpx solid #f0f0f0;
+  /* [核心] 适配底部安全区域 */
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+.terms-group { display: flex; align-items: center; margin-bottom: 24rpx; justify-content: center; }
+checkbox { transform: scale(0.8); }
+.terms-text { margin-left: 16rpx; font-size: 28rpx; color: #666; }
+.action-group { display: flex; gap: 24rpx; }
+.btn-primary, .btn-secondary {
+  flex: 1;
+  height: 96rpx;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  margin: 0; /* 清除button默认外边距 */
+
+  /* [移除] 移除旧的不精确的居中方式 */
+  /* line-height: 96rpx; */
+  /* text-align: center; */
+
+  /* [新增] 使用 Flexbox 实现完美的垂直和水平居中 */
+  display: flex;
+  justify-content: center; /* 水平居中 */
+  align-items: center;    /* 垂直居中 */
+}
+.btn-primary {
+  background-color: #00b9b3;
+  color: #fff;
+}
+.btn-primary[disabled] {
+  background-color: #a0e0de;
+  color: #fff;
+}
+.btn-secondary {
+  background-color: #f0f2f5;
+  border: none;
+  color: #333;
+}

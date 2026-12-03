@@ -1,0 +1,60 @@
+<!-- pages/my_profile/my_profile.wxml -->
+<view class="page-container">
+  <!-- 1. [核心] 使用标准化的自定义顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack">
+      <view class="back-btn"></view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">用户中心</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. [核心] 可滚动的主内容区域 -->
+  <scroll-view scroll-y="true" class="main-content">
+    <view class="scroll-wrapper">
+      <!-- 头部：展示基本信息 -->
+      <view class="profile-header">
+        <view class="user-info">
+          <text class="nickname">{{userData.name || '未设置昵称'}}</text>
+          <text class="phone">{{userData.phone || '未绑定手机'}}</text>
+        </view>
+        <view class="edit-btn" bindtap="goToEditProfile">编辑资料</view>
+      </view>
+
+      <!-- 详情列表 -->
+      <view class="info-list">
+        <view class="info-item">
+          <text class="info-label">性别</text>
+          <text class="info-value">{{userData.gender || '未设置'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">年龄</text>
+          <text class="info-value">{{age || '未设置'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">地区</text>
+          <text class="info-value">{{location || '未设置'}}</text>
+        </view>
+      </view>
+
+      <!-- 家庭管理入口 -->
+      <view class="menu-list">
+        <view class="menu-item" bindtap="goToFamilyManagement">
+          <view class="menu-text">我的家庭</view>
+          <view class="arrow"></view>
+        </view>
+        <view class="menu-item" bindtap="goToHistory">
+          <view class="menu-text">历史记录</view>
+          <view class="arrow"></view>
+        </view>
+      </view>
+
+      <!-- 退出登录 -->
+      <view class="logout-wrapper">
+        <button class="logout-btn" bindtap="logout">退出登录</button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

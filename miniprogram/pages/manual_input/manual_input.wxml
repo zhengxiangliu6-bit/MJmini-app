@@ -1,0 +1,52 @@
+<!-- pages/manual_input/manual_input.wxml -->
+<view class="page-container">
+  <!-- 1. [核心] 使用标准化的自定义顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack">
+      <view class="back-btn"></view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">手动录入结果</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. [核心] 可滚动的主内容区域 -->
+  <scroll-view scroll-y="true" class="main-content">
+    <view class="scroll-wrapper">
+      <!-- 提示信息 -->
+      <view class="page-description">
+        请将检测板上的显色线与比色卡比对后，选择对应的颜色序号。
+      </view>
+
+      <!-- 结果录入卡片 -->
+      <view class="result-card">
+        <!-- 使用 wx:for 遍历检测项 -->
+        <block wx:for="{{testItems}}" wx:key="id">
+          <view class="item-row">
+            <!-- 左侧：项目名称 -->
+            <view class="item-label">
+              <text class="label-main">{{item.id}}</text>
+              <text class="label-sub">{{item.name}}</text>
+            </view>
+            <!-- 右侧：颜色序号选择器 -->
+            <view class="value-selector">
+              <block wx:for="{{[0, 1, 2, 3]}}" wx:for-item="chipValue" wx:key="*this">
+                <view class="value-chip {{item.value === chipValue ? 'active' : ''}}" bindtap="selectValue" data-item-id="{{item.id}}" data-value="{{chipValue}}">
+                  {{chipValue}}
+                </view>
+              </block>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 3. [核心] 固定的底部提交区域 -->
+  <view class="footer">
+    <button class="submit-btn" disabled="{{!isFormValid}}" bindtap="submitResults">
+      提交结果
+    </button>
+  </view>
+</view>

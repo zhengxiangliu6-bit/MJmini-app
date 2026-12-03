@@ -1,0 +1,108 @@
+/* pages/ocr_camera/ocr_camera.wxss */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #000;
+}
+
+/* 顶部导航栏 */
+.custom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10rpx 20rpx;
+  background: #000;
+  position: relative;
+  z-index: 10;
+}
+.nav-left, .nav-right { width: 80rpx; }
+.nav-center { flex: 1; text-align: center; }
+.nav-title { color: #fff; font-size: 34rpx; font-weight: 500; }
+.back-btn {
+  width: 50rpx; height: 50rpx;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+}
+
+/* 相机区域 */
+.camera-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+.camera-feed {
+  width: 100%;
+  height: 100%;
+}
+.camera-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.guide-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.focus-frame {
+  width: 560rpx;
+  height: 360rpx;
+  position: relative;
+}
+.corner {
+  position: absolute;
+  width: 40rpx;
+  height: 40rpx;
+  border-color: #00b9b3;
+  border-style: solid;
+}
+.corner.top-left { top: 0; left: 0; border-width: 6rpx 0 0 6rpx; }
+.corner.top-right { top: 0; right: 0; border-width: 6rpx 6rpx 0 0; }
+.corner.bottom-left { bottom: 0; left: 0; border-width: 0 0 6rpx 6rpx; }
+.corner.bottom-right { bottom: 0; right: 0; border-width: 0 6rpx 6rpx 0; }
+
+.guide-text {
+  margin-top: 30rpx;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 底部控制栏 */
+.control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 40rpx 60rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  background: #000;
+}
+.flash-btn {
+  width: 60rpx; height: 60rpx;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666'%3E%3Cpath d='M7 2v11h3v9l7-12h-4l4-8z'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+}
+.flash-btn.flash-on-active {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFD700'%3E%3Cpath d='M7 2v11h3v9l7-12h-4l4-8z'/%3E%3C/svg%3E");
+}
+.shutter-btn-wrapper {
+  width: 140rpx; height: 140rpx;
+  border-radius: 50%;
+  border: 6rpx solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shutter-btn-inner {
+  width: 110rpx; height: 110rpx;
+  border-radius: 50%;
+  background: #fff;
+}
+.shutter-btn-wrapper:active .shutter-btn-inner {
+  background: #ddd;
+  transform: scale(0.95);
+}
+.placeholder { width: 60rpx; height: 60rpx; }

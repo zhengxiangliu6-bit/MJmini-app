@@ -1,0 +1,34 @@
+<view class="page-container">
+  <!-- 1. 顶部自定义导航栏 (复制自首页，改了标题) -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left"></view> <!-- 左侧留空 -->
+    <view class="nav-center">
+      <view class="nav-title">全部检测分析</view> <!-- 这里改标题 -->
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. 滚动内容区 -->
+  <scroll-view scroll-y="true" class="page-scroll-view">
+    <view class="content-body">
+      <block wx:for="{{menuList}}" wx:key="id">
+      <view class="select-card" bindtap="handleItemClick" data-url="{{item.targetPage}}">
+        <view class="card-content">
+          <!-- 图标背景：浅色 -->
+          <view class="card-icon-bg">
+            <view class="icon-placeholder">{{item.iconText}}</view>
+          </view>
+          <view class="card-info">
+            <view class="card-title">{{item.title}}</view>
+            <view class="card-subtitle">{{item.subtitle}}</view>
+            <view class="card-desc">{{item.desc}}</view>
+          </view>
+          <view class="arrow-btn">进入 ></view>
+        </view>
+        <!-- 装饰背景圆圈 -->
+        <view class="decoration-circle"></view>
+      </view>
+    </block>
+    </view>
+  </scroll-view>
+</view>

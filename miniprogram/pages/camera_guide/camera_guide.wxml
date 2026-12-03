@@ -1,0 +1,53 @@
+<!-- pages/camera_guide/camera_guide.wxml -->
+<view class="page-container">
+  <!-- 1. [核心] 使用标准化的自定义顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack">
+      <view class="back-btn"></view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">拍摄示例</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. 可滚动的主内容区域 -->
+  <scroll-view scroll-y="true" class="main-content">
+    <view class="scroll-wrapper">
+      <!-- 拍摄示例模块 -->
+      <view class="section">
+        <view class="section-title">
+          <view class="title-icon"></view>
+          <text>拍摄示例</text>
+        </view>
+        <view class="single-example-container">
+          <image class="single-example-image" src="/assets/images/upside.png" mode="widthFix"></image>
+        </view>
+      </view>
+
+      <!-- 拍摄提示模块 -->
+      <view class="section">
+        <view class="section-title">
+          <view class="title-icon"></view>
+          <text>拍摄提示</text>
+        </view>
+        <view class="single-tip-container">
+          <image class="single-tip-image" src="/assets/images/downside.png" mode="widthFix"></image>
+        </view>
+      </view>
+    
+      <!-- 温馨提示 (保持不变) -->
+      <view class="warm-reminder">
+        <text>温馨提示：本次营养健康管理方案将根据您拍摄的照片所生成，请悉知并务必正确拍摄！</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 3. 底部浮动操作栏 (保持不变) -->
+  <view class="floating-bar">
+    <button class="action-button" bindtap="goToCameraPage">
+      <view class="btn-icon camera-icon"></view>
+      <text>拍照识别</text>
+    </button>
+  </view>
+</view>

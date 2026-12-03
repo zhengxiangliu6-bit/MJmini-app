@@ -1,0 +1,47 @@
+<!-- pages/member_select/member_select.wxml -->
+<view class="page-container">
+  <!-- 1. [核心] 使用标准化的自定义顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack">
+      <view class="back-btn"></view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">请选择检测成员</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+  
+  <!-- 2. 主内容区域 -->
+  <view class="main-content">
+    <!-- 家庭选择器 (固定在内容区顶部) -->
+    <view class="family-selector">
+      <text class="selector-label">选择家庭</text>
+      <picker class="family-picker" bindchange="onFamilyChange" value="{{currentFamilyIndex}}" range="{{families}}" range-key="name">
+        <view class="picker-display">
+          <text>{{families[currentFamilyIndex].name || '加载中...'}}</text>
+          <view class="picker-arrow"></view>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 成员列表 (可滚动) -->
+    <scroll-view scroll-y="true" class="member-list">
+      <block wx:if="{{currentMembers && currentMembers.length > 0}}">
+        <block wx:for="{{currentMembers}}" wx:key="id">
+          <view class="member-card" bindtap="onMemberSelect" data-membership-id="{{item.id}}">
+            <view class="info">
+              <text class="name">{{item.name}}</text>
+              <text class="relation">{{item.relationship}}</text>
+            </view>
+            <view class="arrow-wrapper">
+                <view class="arrow"></view>
+            </view>
+          </view>
+        </block>
+      </block>
+      <view class="empty-state" wx:else>
+        <text>该家庭暂无成员</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

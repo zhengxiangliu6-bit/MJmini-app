@@ -1,0 +1,282 @@
+/* pages/family_management/family_management.wxss */
+
+/* ================== 全局与布局 ================== */
+page, .page-container {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  font-family: -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================== 【标准】自定义导航栏样式 ================== */
+.custom-nav {
+  flex-shrink: 0; display: flex; justify-content: space-between; width: 100%;
+  padding: 0 32rpx; box-sizing: border-box; background-color: #00b9b3;
+  color: #fff; z-index: 100; /*padding-top: env(safe-area-inset-top);*/
+}
+.nav-left, .nav-right, .nav-center { height: 90rpx; display: flex; align-items: center; }
+.nav-left, .nav-right { width: 60rpx; }
+.nav-left { justify-content: flex-start; }
+.nav-center { flex: 1; justify-content: center; }
+.nav-title { font-size: 34rpx; font-weight: bold; }
+.back-btn {
+  width: 50rpx; height: 50rpx; background-color: #fff;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m15 18-6-6 6-6' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;
+}
+
+/* ================== 主要内容区 ================== */
+.main-content {
+  /* [核心] 可滚动的 scroll-view 占据所有剩余空间 */
+  flex: 1;
+  height: 0;
+}
+.scroll-wrapper {
+  /* 为滚动内容提供内边距 */
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* --- 卡片、列表等内容样式 (基本保持不变，仅做微调) --- */
+.family-selector-card, .member-list-card {
+  background-color: #fff;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+}
+.section-title { font-size: 32rpx; font-weight: bold; color: #333; margin-bottom: 24rpx; }
+.selector-row { display: flex; align-items: center; justify-content: space-between; }
+/* [保持不变] */
+.selector-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* [保持不变] */
+.family-picker {
+  flex-grow: 1; /* 保持可伸缩 */
+  /* [核心修正3] 这是一个处理Flexbox内部溢出的关键技巧 */
+  min-width: 0; /* 允许选择器本身被压缩，从而触发内部文本的省略 */
+}
+
+/* [保持不变] */
+.picker-content {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx;
+  background-color: #f8f9fa;
+  border-radius: 12rpx;
+}
+.picker-icon { width: 48rpx; height: 48rpx; }
+/* [核心修正2] “驯服”长文本，让它学会省略 */
+.picker-text {
+  font-size: 32rpx;
+  color: #333;
+
+  /* 强制文本在一行内显示，不换行 */
+  white-space: nowrap;
+  /* 隐藏超出容器的部分 */
+  overflow: hidden;
+  /* 将被隐藏的部分显示为省略号 (...) */
+  text-overflow: ellipsis;
+}
+.picker-arrow { width: 16rpx; height: 16rpx; border-right: 4rpx solid #ccc; border-bottom: 4rpx solid #ccc; transform: rotate(45deg); }
+/* [核心修正1] 保护按钮区域，禁止其被压缩 */
+.header-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-left: 24rpx;
+  
+  /* 告诉flex布局：“无论如何，不要压缩这个按钮区域” */
+  flex-shrink: 0;
+}
+.create-family-btn { background-color: #e0f2fe; color: #0284c7; padding: 16rpx 28rpx; border-radius: 30rpx; font-size: 28rpx; flex-shrink: 0; }
+.delete-family-btn { background-color: #fee2e2; color: #ef4444; padding: 16rpx 28rpx; border-radius: 30rpx; font-size: 28rpx; }
+
+/* 成员列表 */
+.add-member-inline-btn { display: flex; align-items: center; background-color: #fff; color: #00b9b3; border: 1rpx solid #00b9b3; padding: 16rpx 24rpx; border-radius: 30rpx; margin-bottom: 24rpx; font-size: 28rpx; justify-content: center; gap: 12rpx; }
+.add-icon { width: 32rpx; height: 32rpx; }
+.member-list { display: flex; flex-direction: column; gap: 16rpx; }
+.member-item { display: flex; align-items: center; padding: 24rpx; background-color: #f8f9fa; border-radius: 16rpx; }
+.member-avatar { width: 100rpx; height: 100rpx; border-radius: 50%; margin-right: 24rpx; background-color: #e0e0e0; }
+.member-info { flex-grow: 1; }
+.member-name { display: block; font-size: 32rpx; font-weight: 500; }
+.member-relation { display: block; font-size: 26rpx; color: #888; margin-top: 8rpx; }
+.invite-btn { background-color: #16a34a; color: #fff; font-size: 24rpx; padding: 8rpx 20rpx; border-radius: 20rpx; margin-left: auto; }
+.delete-member-btn { background-color: #fee2e2; color: #ef4444; padding: 8rpx 20rpx; border-radius: 20rpx; font-size: 24rpx; margin-left: 16rpx; }
+.empty-members { text-align: center; color: #aaa; padding: 60rpx 0; font-size: 28rpx; }
+
+/* ================== 模态对话框 (Modal) 样式 (保持不变) ================== */
+.modal-mask, .modal-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 200; }
+.modal-mask { background-color: rgba(0, 0, 0, 0.5); }
+.modal-container { display: flex; justify-content: center; align-items: center; z-index: 201; }
+.modal-content { width: 85vw; max-width: 600rpx; background-color: #fff; border-radius: 24rpx; display: flex; flex-direction: column; }
+.modal-title { font-size: 36rpx; font-weight: bold; text-align: center; color: #333; padding: 48rpx 40rpx 0; }
+/* 可滚动表单区域 */
+.modal-form-scroll { 
+  /* 这个样式决定了弹窗内容区的高度 */ 
+  max-height: 100vh; 
+  padding: 48rpx 40rpx; 
+  box-sizing: border-box; 
+}
+/*.modal-input, .picker, .picker-display-birth, .picker-display-place { 
+  width: 100%; 
+  height: 88rpx; 
+  background-color: #f8f9fa; 
+  border: 1rpx solid #f0f0f0; 
+  border-radius: 12rpx; 
+  padding: 0 24rpx; 
+  box-sizing: border-box; 
+  font-size: 30rpx; 
+  margin-bottom: 24rpx; 
+  display: flex; 
+  align-items: center;
+}
+.picker-display, .picker-display-birth, .picker-display-place { 
+  width: 100%; 
+}
+.picker-display.placeholder, .picker-display-birth.placeholder, .picker-display-place.placeholder { color: #999; }
+.form-item { margin-bottom: 24rpx; }
+.label { font-size: 30rpx; color: #333; width: 200rpx; margin-bottom: 16rpx; display: block; }*/
+.gender-group { display: flex; gap: 40rpx; }
+/* 弹窗操作按钮 */
+.modal-actions { display: flex; gap: 24rpx; padding: 0 40rpx 40rpx; }
+.modal-btn { flex: 1; text-align: center; padding: 20rpx; border-radius: 12rpx; font-size: 32rpx; }
+.modal-btn.cancel { background-color: #f1f1f1; color: #555; }
+.modal-btn.confirm { background-color: #00b9b3; color: #fff; }
+
+/* ================== [新增] 底部动作面板 (Bottom Sheet) 样式 ================== */
+.bs-mask {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  animation: fadeIn 0.3s ease;
+}
+
+.bs-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 85vh; /* 面板高度占屏幕的85% */
+  background-color: #f8f9fa;
+  border-top-left-radius: 24rpx;
+  border-top-right-radius: 24rpx;
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  /* 默认移出屏幕外 */
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+}
+
+.bs-container.show {
+  /* 显示时移回屏幕内 */
+  transform: translateY(0);
+}
+
+/* 底部面板的头部 */
+.bs-header {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32rpx;
+  height: 100rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background-color: #fff;
+}
+.bs-title { font-size: 34rpx; font-weight: bold; color: #333; }
+.bs-btn { font-size: 32rpx; padding: 16rpx; }
+.bs-btn.cancel { color: #888; }
+.bs-btn.confirm { color: #00b9b3; font-weight: bold; }
+.bs-btn.confirm.disabled {
+  color: #cccccc; /* 文字颜色变灰 */
+  font-weight: normal; /* 取消加粗 */
+}
+
+/* 底部面板的滚动区 */
+.bs-scroll-view {
+  flex: 1; /* 占据所有剩余空间 */
+  height: 0;
+}
+
+/* 借用之前的表单样式，并做一些优化 */
+.form-wrapper {
+  margin: 24rpx;
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 0 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+}
+.form-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 110rpx;
+}
+.form-item:not(:last-child) {
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+/* 表单样式 */
+.form-wrapper {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 0 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+}
+.form-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 110rpx;
+}
+.form-item:not(:last-child) {
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.label {
+  font-size: 30rpx;
+  color: #333;
+  flex-shrink: 0;
+  margin-right: 32rpx;
+}
+.input {
+  flex-grow: 1;
+  height: 100%;
+  text-align: right;
+  font-size: 30rpx;
+  color: #555;
+}
+.gender-group { /* 确保性别选项组也在右侧 */
+  margin-left: auto; 
+  display: flex; 
+  gap: 40rpx; 
+}
+
+/* [核心新增] picker 组件本身的样式 */
+.picker-control {
+  flex-grow: 1; /* 1. 让 picker 占据所有剩余空间，从而扩大点击区域 */
+  height: 100%; /* 确保高度撑满整行 */
+}
+
+/* [核心新增] picker 内部的 <view> 的样式 */
+.picker-display {
+  width: 100%; /* 撑满父级 picker */
+  height: 100%; /* 撑满父级 picker */
+  display: flex; /* 使用 flex 垂直居中 */
+  align-items: center;
+  justify-content: flex-end; /* 2. 使用 flex 将文本内容推到最右边，实现右对齐 */
+  font-size: 30rpx;
+  color: #555;
+}
+
+/* 占位符文本的颜色 */
+.placeholder {
+  color: #aaa;
+}

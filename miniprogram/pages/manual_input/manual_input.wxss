@@ -1,0 +1,103 @@
+/* pages/manual_input/manual_input.wxss */
+
+/* ================== 全局与布局 ================== */
+page, .page-container {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f0f2f5;
+  font-family: -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================== 【标准】自定义导航栏样式 ================== */
+.custom-nav {
+  flex-shrink: 0; display: flex; justify-content: space-between; width: 100%;
+  padding: 0 32rpx; box-sizing: border-box; background-color: #00b9b3;
+  color: #fff; z-index: 100;/* padding-top: env(safe-area-inset-top);*/
+}
+.nav-left, .nav-right, .nav-center { height: 90rpx; display: flex; align-items: center; }
+.nav-left, .nav-right { width: 60rpx; }
+.nav-left { justify-content: flex-start; }
+.nav-center { flex: 1; justify-content: center; }
+.nav-title { font-size: 34rpx; font-weight: bold; }
+.back-btn {
+  width: 50rpx; height: 50rpx; background-color: #fff;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m15 18-6-6 6-6' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;
+}
+
+/* ================== 主要内容区 ================== */
+.main-content {
+  flex: 1;
+  height: 0;
+}
+.scroll-wrapper {
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+/* 页面描述 */
+.page-description {
+  font-size: 28rpx;
+  color: #888;
+  padding-bottom: 32rpx;
+}
+
+/* 结果录入卡片 */
+.result-card {
+  background-color: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+}
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+}
+.item-row:not(:last-child) {
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.item-label { display: flex; align-items: baseline; gap: 16rpx; }
+.label-main { font-size: 34rpx; font-weight: bold; color: #333; width: 80rpx; }
+.label-sub { font-size: 28rpx; color: #555; }
+.value-selector { display: flex; gap: 16rpx; }
+.value-chip {
+  width: 64rpx; height: 64rpx;
+  border-radius: 50%;
+  font-size: 30rpx;
+  background-color: #f0f2f5;
+  color: #555;
+  transition: all 0.2s ease;
+  /* 使用Flexbox完美居中 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.value-chip.active { background-color: #00b9b3; color: #fff; font-weight: bold; }
+
+/* ================== 底部提交区 ================== */
+.footer {
+  flex-shrink: 0;
+  padding: 24rpx 32rpx;
+  background-color: #f0f2f5;
+  border-top: 1rpx solid #e5e5e5;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+.submit-btn {
+  width: 100%;
+  height: 96rpx;
+  background-color: #00b9b3;
+  color: #fff;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.submit-btn[disabled] {
+  background-color: #a0e0de;
+  color: #eaf3fe;
+}

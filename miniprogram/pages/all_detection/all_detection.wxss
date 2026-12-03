@@ -1,0 +1,80 @@
+/* pages/testtest/testtest.wxss */
+/* 页面整体布局 */
+page, .page-container {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f7f8fa;
+  display: flex;
+  flex-direction: column; /* 垂直排列：导航栏在上，内容在下 */
+}
+
+/* 1. 导航栏样式 (复制自首页) */
+.custom-nav {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  background-color: #00b9b3; /* 你的品牌色 */
+  color: #fff;
+  z-index: 100;
+}
+.nav-left, .nav-right, .nav-center {
+  height: 90rpx; 
+  display: flex;
+  align-items: center;
+}
+.nav-left, .nav-right { width: 60rpx; }
+.nav-center { flex: 1; justify-content: center; }
+.nav-title { font-size: 34rpx; font-weight: bold; }
+
+/* 2. 滚动区域样式 */
+.page-scroll-view {
+  flex: 1;
+  height: 0;
+  width: 100%;
+}
+.content-body {
+  padding: 40rpx 30rpx; /* 原来的 container padding 移到这里 */
+}
+.container { padding: 40rpx 30rpx; display: flex; flex-direction: column; }
+
+.header-section { margin-bottom: 50rpx; padding-left: 10rpx; }
+.page-title { font-size: 48rpx; font-weight: bold; color: #1f2937; margin-bottom: 16rpx; display: block;}
+.page-desc { font-size: 28rpx; color: #6b7280; }
+
+.card-list { display: flex; flex-direction: column; gap: 30rpx; }
+
+.select-card {
+  background-color: #ffffff;
+  border-radius: 32rpx;
+  padding: 40rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10rpx 30rpx rgba(0, 185, 179, 0.08); /* 品牌色阴影 */
+  transition: transform 0.1s ease;
+}
+.select-card:active { transform: scale(0.98); }
+
+.card-content { display: flex; align-items: center; position: relative; z-index: 2; }
+
+/* === 统一配色区 #00b9b3 === */
+.card-icon-bg {
+  width: 100rpx; height: 100rpx; border-radius: 24rpx;
+  background-color: rgba(0, 185, 179, 0.1); /* 浅色背景 */
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 30rpx; flex-shrink: 0;
+}
+.icon-placeholder { font-size: 40rpx; font-weight: bold; color: #00b9b3; }
+.arrow-btn { font-size: 26rpx; font-weight: bold; color: #00b9b3; flex-shrink: 0; }
+.decoration-circle {
+  position: absolute; width: 200rpx; height: 200rpx; border-radius: 50%;
+  right: -50rpx; top: -50rpx; opacity: 0.1;
+  background-color: #00b9b3;
+}
+
+.card-info { flex: 1; margin-right: 20rpx; }
+.card-title { font-size: 34rpx; font-weight: bold; color: #111827; margin-bottom: 8rpx; }
+.card-subtitle { font-size: 24rpx; color: #9ca3af; font-weight: 500; margin-bottom: 12rpx; text-transform: uppercase; letter-spacing: 1rpx; }
+.card-desc { font-size: 24rpx; color: #6b7280; line-height: 1.4; }

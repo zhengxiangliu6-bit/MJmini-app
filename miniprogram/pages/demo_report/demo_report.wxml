@@ -1,0 +1,109 @@
+<view class="container">
+  
+  <!-- 1. 顶部沉浸式背景 (展示当前核心状态) -->
+  <view class="header-bg">
+    <view class="top-meta">
+      <text class="date-tag">今天 08:30</text>
+      <view class="status-badge {{statusClass}}">
+        <text>{{statusText}}</text>
+      </view>
+    </view>
+
+    <!-- 核心大数字 -->
+    <view class="main-val-box">
+      <block wx:if="{{type === 'bp'}}">
+        <view class="val-row">
+          <text class="big-num">118</text>
+          <text class="slash">/</text>
+          <text class="small-num">78</text>
+          <text class="unit">mmHg</text>
+        </view>
+      </block>
+      <block wx:if="{{type === 'bg'}}">
+        <view class="val-row">
+          <text class="big-num">5.8</text>
+          <text class="unit">mmol/L</text>
+        </view>
+      </block>
+    </view>
+
+    <!-- 仪表盘装饰 (视觉条) -->
+    <view class="gauge-wrapper">
+      <view class="gauge-track">
+        <view class="gauge-cursor" style="left: {{gaugePercent}}%;"></view>
+      </view>
+      <view class="gauge-labels">
+        <text>偏低</text>
+        <text>正常</text>
+        <text>偏高</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. 统一的大白卡 (统计 + 图表 + 列表) -->
+  <view class="content-card">
+    
+    <!-- A. 统计数据行 (平均/最高/最低) -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-label">平均值</text>
+        <text class="stat-num">{{type === 'bp' ? '120/80' : '5.9'}}</text>
+      </view>
+      <view class="v-line"></view>
+      <view class="stat-item">
+        <text class="stat-label">最高值</text>
+        <text class="stat-num">{{type === 'bp' ? '135' : '7.2'}}</text>
+      </view>
+      <view class="v-line"></view>
+      <view class="stat-item">
+        <text class="stat-label">最低值</text>
+        <text class="stat-num">{{type === 'bp' ? '110' : '4.8'}}</text>
+      </view>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="divider"></view>
+
+    <!-- B. 趋势图表区 -->
+    <view class="section-body">
+      <view class="sec-title-row">
+        <text class="sec-title">最近7天趋势</text>
+        <text class="sec-more">查看更多 ></text>
+      </view>
+      <view class="chart-placeholder">
+        <view class="mock-line"></view>
+        <text class="tips">ECharts 曲线图渲染区域</text>
+      </view>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="divider"></view>
+
+    <!-- C. 历史记录列表 -->
+    <view class="section-body no-pb">
+      <view class="sec-title-row">
+        <text class="sec-title">详细记录</text>
+      </view>
+      
+      <!-- 列表循环 -->
+      <block wx:for="{{[1,2,3]}}" wx:key="index">
+        <view class="record-item">
+          <view class="ri-left">
+            <text class="ri-date">01-1{{3-index}} 08:00</text>
+            <view class="ri-tag" wx:if="{{type === 'bg'}}">早餐后</view>
+          </view>
+          <view class="ri-right">
+            <text class="ri-val">{{type === 'bp' ? '118/78' : '6.1'}}</text>
+            <view class="ri-dot normal"></view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 3. 底部按钮 -->
+  <button class="action-btn" bindtap="goBack">
+    返回首页
+  </button>
+
+</view>

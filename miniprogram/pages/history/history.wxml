@@ -1,0 +1,62 @@
+<!-- pages/history/history.wxml -->
+<view class="page-container">
+  <!-- 1. [核心] 使用标准化的自定义顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack">
+      <view class="back-btn"></view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">我的检测记录</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. [核心] 可伸缩的主内容区域 -->
+  <view class="main-content">
+    <!-- 家庭与成员选择器 (固定在内容区顶部) -->
+    <view class="selector-card">
+      <!-- ... 内容保持不变 ... -->
+      <view class="selector-row">
+        <image class="selector-icon" src="/assets/icons/family-icon.png"></image>
+        <picker class="family-picker" bindchange="onFamilyChange" value="{{currentFamilyIndex}}" range="{{families}}" range-key="name">
+          <view class="picker-display">
+            <text>{{families[currentFamilyIndex].name || '请选择家庭'}}</text>
+            <view class="picker-arrow"></view>
+          </view>
+        </picker>
+      </view>
+      <scroll-view class="member-tabs" scroll-x="true" wx:if="{{currentMembers.length > 0}}">
+        <view wx:for="{{currentMembers}}" wx:key="id" class="member-tab {{currentMemberIndex === index ? 'active' : ''}}" bindtap="onMemberChange" data-index="{{index}}">
+          {{item.name}}
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- [核心] 可滚动的记录列表区域 -->
+    <scroll-view scroll-y="true" class="record-scroll-view">
+      <view class="record-list">
+        <block wx:if="{{currentRecords.length > 0}}">
+          <block wx:for="{{currentRecords}}" wx:key="id">
+            <view class="record-card {{item.status === 'completed' || item.status === 'report_generated' ? '' : 'incomplete'}}" bindtap="goToResult" data-record='{{item}}'>
+              <image class="record-thumbnail" src="{{item.photo_thumbnail_url}}" mode="aspectFill" catchtap="previewHistoryImage" data-url="{{item.photo_thumbnail_url}}"></image>
+              <view class="record-info">
+                <text class="record-title">{{item.report_title}}</text>
+                <view class="record-meta">
+                  <text class="record-date">{{item.date}}</text>
+                  <text class="record-status {{item.status}}">{{item.status_text}}</text>
+                </view>
+              </view>
+              <view class="record-arrow"></view>
+            </view>
+          </block>
+        </block>
+        <!-- 空状态 -->
+        <view class="empty-state" wx:else>
+          <image class="empty-icon" src="/assets/icons/empty-box.png"></image>
+          <text class="empty-text">该成员暂无检测记录</text>
+          <button class="empty-btn" bindtap="goToCamera">开始新的检测</button>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

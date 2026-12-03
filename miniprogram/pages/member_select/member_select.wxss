@@ -1,0 +1,144 @@
+/* pages/member_select/member_select.wxss */
+
+/* ================== 全局与布局 ================== */
+page, .page-container {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  font-family: -apple-system, sans-serif;
+  
+  /* [核心] 页面容器使用 Flexbox 布局 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================== 【标准】自定义导航栏样式 ================== */
+.custom-nav {
+  flex-shrink: 0; 
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  background-color: #00b9b3;
+  color: #fff;
+  z-index: 100;
+  /*padding-top: env(safe-area-inset-top);*/
+}
+.nav-left, .nav-right, .nav-center {
+  height: 90rpx; 
+  display: flex;
+  align-items: center;
+}
+.nav-left, .nav-right {
+  width: 60rpx; 
+}
+.nav-left {
+  justify-content: flex-start;
+}
+.nav-center {
+  flex: 1; 
+  justify-content: center; 
+}
+.nav-title {
+  font-size: 34rpx;
+  font-weight: bold;
+}
+.back-btn {
+  width: 50rpx;
+  height: 50rpx;
+  background-color: #fff;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m15 18-6-6 6-6' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* ================== 主要内容区 ================== */
+.main-content {
+  /* [核心] 占据页面剩余空间，并成为一个新的 Flexbox 容器 */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* 防止其子元素溢出 */
+  background-color: #fff;
+}
+
+/* 家庭选择器 */
+.family-selector {
+  /* [核心] 高度固定，不被压缩 */
+  flex-shrink: 0;
+  padding: 32rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.selector-label {
+  font-size: 28rpx;
+  color: #888;
+  margin-bottom: 16rpx;
+  display: block;
+}
+.family-picker .picker-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+.picker-arrow {
+  width: 16rpx;
+  height: 16rpx;
+  border-right: 4rpx solid #ccc;
+  border-bottom: 4rpx solid #ccc;
+  transform: rotate(45deg);
+}
+
+/* 成员列表 */
+.member-list {
+  /* [核心] 占据 main-content 内所有剩余空间 */
+  flex: 1;
+  height: 100%; /* 配合 flex: 1 解决部分机型滚动问题 */
+}
+.member-card {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  margin: 0 32rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.member-card:last-child { 
+  border-bottom: none; 
+}
+.info { 
+  flex-grow: 1; 
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.name { 
+  font-size: 32rpx; 
+  font-weight: 500; 
+  color: #333;
+}
+.relation { 
+  font-size: 26rpx; 
+  color: #888; 
+}
+.arrow-wrapper { 
+  display: flex; 
+  align-items: center; 
+}
+.arrow {
+  width: 16rpx;
+  height: 16rpx;
+  border-right: 5rpx solid #ccc;
+  border-top: 5rpx solid #ccc;
+  transform: rotate(45deg);
+}
+
+.empty-state { 
+  text-align: center; 
+  padding-top: 100rpx; 
+  color: #aaa; 
+}

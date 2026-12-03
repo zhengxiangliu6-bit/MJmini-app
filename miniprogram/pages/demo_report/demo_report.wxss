@@ -1,0 +1,294 @@
+/* pages/report/index.wxss */
+
+/* === 全局重置，消除顶部空白 === */
+page {
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.container {
+  /* 关键：顶部清零，底部留出按钮空间 */
+  padding-top: 0;
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+  width: 100%;
+}
+
+/* === 1. 顶部背景 (拉高、留出足够空间) === */
+.header-bg {
+  background: linear-gradient(180deg, #1cb2b2 0%, #159a9a 100%);
+  width: 100%;
+  /* 底部留出 140rpx 给下面的卡片插入，防止重叠拥挤 */
+  padding: 20rpx 0 140rpx 0; 
+  color: #fff;
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 10rpx 30rpx rgba(28, 178, 178, 0.2);
+}
+
+/* 顶部信息栏 */
+.top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40rpx; /* 左右内边距 */
+  margin-bottom: 30rpx;
+}
+
+.date-tag {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.status-badge {
+  padding: 10rpx 24rpx;
+  background: rgba(255,255,255,0.25);
+  border-radius: 30rpx;
+  backdrop-filter: blur(5px);
+}
+.status-badge text {
+  font-size: 24rpx;
+  font-weight: bold;
+  letter-spacing: 1rpx;
+}
+.status-badge.warn { background: #fffbe6; color: #fa8c16; }
+
+/* 核心大数字区域 */
+.main-val-box {
+  display: flex;
+  justify-content: center;
+  padding: 10rpx 0;
+  margin-bottom: 20rpx;
+}
+
+.val-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.big-num {
+  font-size: 110rpx; /* 加大 */
+  font-weight: bold;
+  line-height: 1;
+  font-family: 'DIN Alternate', sans-serif;
+  letter-spacing: -2rpx;
+}
+
+.slash {
+  font-size: 60rpx;
+  margin: 0 12rpx;
+  opacity: 0.7;
+}
+
+.small-num {
+  font-size: 64rpx;
+  font-weight: 600;
+  font-family: 'DIN Alternate', sans-serif;
+}
+
+.unit {
+  font-size: 30rpx;
+  margin-left: 20rpx;
+  opacity: 0.9;
+}
+
+/* 仪表条 */
+.gauge-wrapper {
+  margin-top: 30rpx;
+  padding: 0 60rpx; /* 增加左右留白，不要贴边 */
+}
+
+.gauge-track {
+  height: 10rpx;
+  background: rgba(255,255,255,0.3);
+  border-radius: 6rpx;
+  position: relative;
+}
+
+.gauge-cursor {
+  position: absolute;
+  top: -7rpx;
+  width: 24rpx;
+  height: 24rpx;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2);
+  transform: translateX(-50%);
+}
+
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.85);
+}
+
+/* === 2. 统一大白卡 (拓宽、透气) === */
+.content-card {
+  position: relative;
+  z-index: 2;
+  /* 核心调整：左右 margin 减小，让卡片变宽 */
+  margin: -100rpx 24rpx 0 24rpx; 
+  background: #fff;
+  border-radius: 30rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0,0,0,0.06);
+  overflow: hidden;
+  padding-bottom: 30rpx;
+  width: 80%;
+}
+
+/* A. 统计行 (增加高度，不再挤) */
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 50rpx 0; /* 大幅增加上下 padding */
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1; /* 平分宽度 */
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 16rpx; /* 拉开文字和数字的距离 */
+}
+
+.stat-num {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #333;
+  font-family: 'DIN Alternate', sans-serif;
+  white-space: nowrap;
+}
+
+/* 竖线拉高 */
+.v-line {
+  width: 2rpx;
+  height: 60rpx; 
+  background: #f0f0f0;
+}
+
+/* 通用分割线 */
+.divider {
+  height: 20rpx;
+  background: #f7f8fa; /* 颜色加深一点点，区分更明显 */
+  width: 100%;
+}
+
+/* B/C. 内部板块 (增加内边距) */
+.section-body {
+  padding: 40rpx 30rpx; /* 增加内部空间 */
+}
+
+.section-body.no-pb {
+  padding-bottom: 10rpx;
+}
+
+.sec-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx; /* 标题和内容拉开距离 */
+}
+
+.sec-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.sec-more {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 图表占位 */
+.chart-placeholder {
+  height: 360rpx; /* 拉高图表区域 */
+  background: #fcfcfc;
+  border-radius: 20rpx;
+  border: 1rpx dashed #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.mock-line {
+  width: 120rpx;
+  height: 4rpx;
+  background: #ddd;
+  margin-bottom: 20rpx;
+}
+.tips { color: #ccc; font-size: 26rpx; }
+
+/* 列表项优化 (不再挤压) */
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0; /* 增加行高 */
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.record-item:last-child { border-bottom: none; }
+
+.ri-left { display: flex; align-items: center; }
+
+.ri-date {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.ri-tag {
+  font-size: 22rpx;
+  color: #1cb2b2;
+  background: rgba(28, 178, 178, 0.1);
+  padding: 6rpx 14rpx;
+  border-radius: 8rpx;
+  margin-left: 16rpx;
+}
+
+.ri-right { display: flex; align-items: center; }
+
+.ri-val {
+  font-size: 38rpx; /* 数字加大 */
+  font-weight: bold;
+  color: #333;
+  margin-right: 20rpx;
+  font-family: 'DIN Alternate', sans-serif;
+}
+
+.ri-dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+}
+.ri-dot.normal { background: #52c41a; }
+.ri-dot.warn { background: #faad14; }
+
+/* === 3. 底部按钮 (呼吸感) === */
+.action-btn {
+  width: 80% !important;
+  margin: 60rpx auto;
+  background: #1cb2b2;
+  color: #fff;
+  border-radius: 60rpx;
+  font-size: 34rpx;
+  font-weight: bold;
+  box-shadow: 0 12rpx 30rpx rgba(28, 178, 178, 0.35);
+  padding: 26rpx 0;
+  letter-spacing: 2rpx;
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}

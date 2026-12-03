@@ -1,0 +1,170 @@
+/* pages/operation_steps/operation_steps.wxss */
+
+/* ================== 全局与布局 ================== */
+page, .page-container {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f0f2f5;
+  
+  /* [核心] 页面容器使用 Flexbox 布局，垂直排列 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================== 1. 顶部导航栏 ================== */
+.custom-nav {
+  /* 外部容器 */
+  flex-shrink: 0; 
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 32rpx; /* 统一左右内边距 */
+  box-sizing: border-box;
+  background-color: #00b9b3;
+  color: #fff;
+  z-index: 100;
+  
+  /* 适配顶部安全区域 
+  padding-top: env(safe-area-inset-top);*/
+}
+
+/* 内部三段式布局容器 */
+.nav-left, .nav-right, .nav-center {
+  /* [核心] 强制所有导航栏的内容区域高度为 90rpx，这是保证高度一致的关键 */
+  height: 90rpx; 
+  display: flex;
+  align-items: center;
+}
+
+.nav-left, .nav-right {
+  /* 左右占位，宽度必须一致才能保证标题居中 */
+  width: 60rpx; 
+}
+
+.nav-left {
+  /* 返回按钮靠左 */
+  justify-content: flex-start;
+}
+
+.nav-center {
+  /* 标题区域占据剩余所有空间 */
+  flex: 1; 
+  /* 标题文字居中 */
+  justify-content: center; 
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: bold;
+}
+
+/* 返回按钮图标样式 */
+.back-btn {
+  width: 50rpx;
+  height: 50rpx;
+  background-color: #fff;
+  
+  /* [统一] 标准化的 mask 图标样式 */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m15 18-6-6 6-6' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* ================== 2. 主要内容区 ================== */
+.main-content {
+  /* [核心] 占据父容器所有剩余空间，自动伸缩 */
+  flex: 1;
+  /* [优化] 配合 flex:1 解决部分机型滚动问题 */
+  height: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.scroll-wrapper {
+  /* [核心] 为滚动内容增加上下内边距 */
+  /* 顶部留出空间，底部为浮动按钮留出足够的安全空间 */
+  padding: 32rpx 32rpx calc(180rpx + env(safe-area-inset-bottom));
+}
+
+.step-card {
+  margin-bottom: 32rpx;
+  background-color: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+.step-image {
+  width: 100%;
+  display: block; /* 解决图片底部默认间距问题 */
+}
+
+
+/* ================== 3. 底部操作栏 ================== */
+.floating-bar {
+  /* [核心] 固定在页面底部 */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-around; /* 均匀分布按钮 */
+  align-items: center;
+  padding: 24rpx 32rpx;
+  box-sizing: border-box;
+  
+  /* [核心] 适配 iPhone 等机型的底部安全区域 */
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); 
+  
+  background-color: #ffffff00;
+  border-top-left-radius: 40rpx;
+  border-top-right-radius: 40rpx;
+  box-shadow: 0 -4rpx 30rpx rgba(0, 0, 0, 0);
+}
+
+.bar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx; /* [优化] 使用 gap 控制图标和文字的间距 */
+
+  height: 80rpx;
+  padding: 0 36rpx;
+  border-radius: 40rpx; /* 高度的一半，形成药丸形状 */
+  
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #fff;
+}
+
+/* 不同按钮的颜色 */
+.bar-button.side-video { background-color: #00b9b3; }
+.bar-button.main { background-color: #3B82F6; }
+.bar-button.side-manual { background-color: #152c81; }
+
+.btn-icon {
+  width: 32rpx;
+  height: 32rpx;
+  flex-shrink: 0; /* 防止图标被压缩 */
+  background-color: #fff; /* 图标颜色 */
+  /* [新增] 统一添加 mask 控制属性 */
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* [优化] 将 SVG 图标整合到对应的类中 */
+.video-icon { 
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iY3VycmVudENvbG9yIiBjbGFzcz0iYmkgYmktcGxheS1jaXJjbGUtZmlsbCIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBkPSJNMTYgOEE4IDggMCAxIDEgMCA4YTggOCAwIDAgMSAxNiAwek02Ljc5IDUuMDkzQS41LjUgMCAwIDAgNiA1LjV2NWEuNS41IDAgMCAwIC43OS40MDdsMy41LTIuNWEuNS41IDAgMCAwIDAtLjgxNGwtMy41LTIuNXoiLz4KPC9zdmc+"); 
+}
+.camera-icon { 
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iY3VycmVudENvbG9yIiBjbGFzcz0iYmkgYmktY2FtZXJhLWZpbGwiIHZpZXdCb3g9IjAgMCAxNiAxNiI+CiAgPHBhdGggZD0iTTEwLjUgOC41YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAwIDEgNSAweiIvPgogIDxwYXRoIGQ9Ik0yIDRhMiAyIDAgMCAwLTIgMnY2YTIgMiAwIDAgMCAyIDJoMTJhMiAyIDAgMCAwIDItMlY2YTIgMiAwIDAgMC0yLTJoLTEuMTcyYTIgMiAwIDAgMS0xLjQxNC0uNTg2bC0uODI4LS44MjhBMiAyIDAgMCAwIDkuMTcyIDJINi44MjhhMiAyIDAgMCAwLTEuNDE0LjU4NmwtLjgyOC44MjhBMiAyIDAgMCAxIDMuMTcyIDRIMnptLjUgMmEuNS41IDAgMSAxIDAtMSAuNS41IDAgMCAxIDAgMXptOSAyLjVhMy41IDMuNSAwIDEgMS03IDAgMy41IDMuNSAwIDAgMSA3IDB6Ii8+Cjwvc3ZnPg==");
+}
+.manual-icon {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iY3VycmVudENvbG9yIiBjbGFzcz0iYmkgYmktaGFuZC1pbmRleC10aHVtYi1maWxsIiB2aWV3Qm94PSIwIDAgMTYgMTYiPgogIDxwYXRoIGQ9Ik04LjUgMS43NXYyLjcxNmwuMDQ3LS4wMDJjLjMxMi0uMDEyLjc0Mi0uMDE2IDEuMDUxLjA0Ni4yOC4wNTYuNTQzLjE4LjczOC4yODguMjczLjE1Mi40NTYuMzg1LjU2LjY0MmwuMTMyLS4wMTJjLjMxMi0uMDI0Ljc5NC0uMDM4IDEuMTU4LjEwOC4zNy4xNDguNjg5LjQ4Ny44OC43MTYuMDc1LjA5LjE0MS4xNzUuMTk1LjI0OGguNTgyYTIgMiAwIDAgMSAxLjk5IDIuMTk5bC0uMjcyIDIuNzE1YTMuNSAzLjUgMCAwIDEtLjQ0NCAxLjM4OWwtMS4zOTUgMi40NDFBMS41IDEuNSAwIDAgMSAxMi40MiAxNkg2LjExOGExLjUgMS41IDAgMCAxLTEuMzQyLS44M2wtMS4yMTUtMi40M0wxLjA3IDguNTg5YTEuNTE3IDEuNTE3IDAgMCAxIDIuMzczLTEuODUyTDUgOC4yOTNWMS43NWExLjc1IDEuNzUgMCAwIDEgMy41IDB6Ii8+Cjwvc3ZnPg=="); 
+}
+/* SVG图标样式 - 使用mask 
+.video-icon { -webkit-mask-image: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iY3VycmVudENvbG9yIiBjbGFzcz0iYmkgYmktcGxheS1jaXJjbGUtZmlsbCIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBkPSJNMTYgOEE4IDggMCAxIDEgMCA4YTggOCAwIDAgMSAxNiAwek02Ljc5IDUuMDkzQS41LjUgMCAwIDAgNiA1LjV2NWEuNS41IDAgMCAwIC43OS40MDdsMy41LTIuNWEuNS41IDAgMCAwIDAtLjgxNGwtMy41LTIuNXoiLz4KPC9zdmc+"); }
+.manual-icon { background-color: #fff; -webkit-mask-image: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iY3VycmVudENvbG9yIiBjbGFzcz0iYmkgYmktaGFuZC1pbmRleC10aHVtYi1maWxsIiB2aWV3Qm94PSIwIDAgMTYgMTYiPgogIDxwYXRoIGQ9Ik04LjUgMS43NXYyLjcxNmwuMDQ3LS4wMDJjLjMxMi0uMDEyLjc0Mi0uMDE2IDEuMDUxLjA0Ni4yOC4wNTYuNTQzLjE4LjczOC4yODguMjczLjE1Mi40NTYuMzg1LjU2LjY0MmwuMTMyLS4wMTJjLjMxMi0uMDI0Ljc5NC0uMDM4IDEuMTU4LjEwOC4zNy4xNDguNjg5LjQ4Ny44OC43MTYuMDc1LjA5LjE0MS4xNzUuMTk1LjI0OGguNTgyYTIgMiAwIDAgMSAxLjk5IDIuMTk5bC0uMjcyIDIuNzE1YTMuNSAzLjUgMCAwIDEtLjQ0NCAxLjM4OWwtMS4zOTUgMi40NDFBMS41IDEuNSAwIDAgMSAxMi40MiAxNkg2LjExOGExLjUgMS41IDAgMCAxLTEuMzQyLS44M2wtMS4yMTUtMi40M0wxLjA3IDguNTg5YTEuNTE3IDEuNTE3IDAgMCAxIDIuMzczLTEuODUyTDUgOC4yOTNWMS43NWExLjc1IDEuNzUgMCAwIDEgMy41IDB6Ii8+Cjwvc3ZnPg=="); }
+.camera-icon { -webkit-mask-image: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iY3VycmVudENvbG9yIiBjbGFzcz0iYmkgYmktY2FtZXJhLWZpbGwiIHZpZXdCb3g9IjAgMCAxNiAxNiI+CiAgPHBhdGggZD0iTTEwLjUgOC41YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAwIDEgNSAweiIvPgogIDxwYXRoIGQ9Ik0yIDRhMiAyIDAgMCAwLTIgMnY2YTIgMiAwIDAgMCAyIDJoMTJhMiAyIDAgMCAwIDItMlY2YTIgMiAwIDAgMC0yLTJoLTEuMTcyYTIgMiAwIDAgMS0xLjQxNC0uNTg2bC0uODI4LS44MjhBMiAyIDAgMCAwIDkuMTcyIDJINi44MjhhMiAyIDAgMCAwLTEuNDE0LjU4NmwtLjgyOC44MjhBMiAyIDAgMCAxIDMuMTcyIDRIMnptLjUgMmEuNS41IDAgMSAxIDAtMSAuNS41IDAgMCAxIDAgMXptOSAyLjVhMy41IDMuNSAwIDEgMS03IDAgMy41IDMuNSAwIDAgMSA3IDB6Ii8+Cjwvc3ZnPg=="); }*/

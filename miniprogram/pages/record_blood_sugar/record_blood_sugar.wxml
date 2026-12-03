@@ -1,0 +1,257 @@
+<!-- pages/record_blood_sugar/record_blood_sugar.wxml -->
+<view class="page-container">
+  
+  <!-- 1. 顶部导航栏 (修改：移除右上角按钮，防止遮挡) -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack">
+      <view class="back-icon"></view> 
+    </view>
+    <view class="nav-center">
+      <view class="nav-title">血糖监测</view>
+    </view>
+    <!-- 右侧留空，占位用 -->
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. 主内容区 -->
+  <scroll-view scroll-y="true" class="page-scroll-view">
+    
+    <!-- 顶部背景装饰 -->
+    <view class="header-bg"></view>
+
+    <!-- 悬浮的大卡片：趋势仪表盘 -->
+    <view class="main-card dashboard-card">
+      
+      <!-- 顶部状态栏 -->
+      <view class="card-header">
+        <view class="current-val-box">
+          <view class="val-label">最新记录</view>
+          <view class="val-content">
+            <block wx:if="{{historyList.length > 0}}">
+              <text class="val-num">{{historyList[0].value}}</text>
+              <text class="val-unit">mmol/L</text>
+              <view class="val-tag">{{historyList[0].period}}</view>
+            </block>
+            <block wx:else>
+              <text class="val-num">--</text>
+              <text class="val-unit">暂无记录</text>
+            </block>
+          </view>
+        </view>
+        <view class="stat-capsule">
+          <text>平均 {{dailyAverage > 0 ? dailyAverage : '--'}}</text>
+        </view>
+      </view>
+
+      <!-- 【修改点】时间维度 Tab (增加点击事件和动态 Class) -->
+      <view class="period-tabs">
+        <view 
+          class="tab-item {{currentTab === 0 ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-index="{{0}}">日</view>
+        <view 
+          class="tab-item {{currentTab === 1 ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-index="{{1}}">周</view>
+        <view 
+          class="tab-item {{currentTab === 2 ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-index="{{2}}">月</view>
+        <view 
+          class="tab-item {{currentTab === 3 ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-index="{{3}}">年</view>
+      </view>
+
+      <!-- 图表区域 -->
+      <view class="chart-box">
+        <block wx:if="{{chartData.length > 0}}">
+          <!-- 固定的Y轴刻度 -->
+          <view class="y-axis-fixed">
+            <text class="y-label" style="top: 0%;">12</text>
+            <text class="y-label" style="top: 25%;">9</text>
+            <text class="y-label" style="top: 50%;">6</text>
+            <text class="y-label" style="top: 75%;">3</text>
+            <text class="y-label" style="top: 100%;">0</text>
+          </view>
+
+          <!-- 可横向滚动的图表区域 -->
+          <scroll-view
+            class="chart-scroll"
+            scroll-x="true"
+            scroll-left="{{scrollLeft}}"
+            bindscroll="onChartScroll"
+            show-scrollbar="{{false}}"
+            enhanced="{{true}}"
+            enable-flex="{{true}}">
+
+            <!-- 图表内容容器(宽度根据数据点数量动态设置) -->
+            <view class="chart-container" style="width: {{chartWidth}}rpx;">
+
+              <!-- 网格线 -->
+              <view class="chart-grid">
+                <view class="grid-line" style="bottom: 0%;"></view>
+                <view class="grid-line" style="bottom: 25%;"></view>
+                <view class="grid-line" style="bottom: 50%;"></view>
+                <view class="grid-line" style="bottom: 75%;"></view>
+              </view>
+
+              <!-- 正常范围参考区域 -->
+              <view class="reference-zone" style="bottom: {{(3.9/12)*100}}%; height: {{((6.1-3.9)/12)*100}}%;"></view>
+
+              <!-- 可点击的数据点 -->
+              <view
+                class="data-point"
+                wx:for="{{chartPoints}}"
+                wx:key="index"
+                data-index="{{index}}"
+                bindtap="onPointTap"
+                style="left: {{item.absoluteX}}rpx; bottom: {{item.y}}%;">
+                <view class="point-dot {{item.value > 6.1 ? 'high' : (item.value < 3.9 ? 'low' : 'normal')}}"></view>
+              </view>
+
+              <!-- X轴时间标签 -->
+              <view class="x-axis">
+                <text
+                  class="x-label"
+                  wx:for="{{xAxisLabels}}"
+                  wx:key="index"
+                  style="left: {{item.absoluteX}}rpx;">
+                  {{item.label}}
+                </text>
+              </view>
+            </view>
+          </scroll-view>
+
+          <!-- 数据提示框(固定定位,不随滚动) -->
+          <view class="data-tooltip-fixed {{selectedPoint.showBelow ? 'tooltip-below' : ''}}"
+                wx:if="{{selectedPoint}}"
+                style="left: {{selectedPoint.screenX}}rpx; {{selectedPoint.showBelow ? 'top: ' + (100 - selectedPoint.y + 15) + '%' : 'bottom: ' + (selectedPoint.y + 15) + '%'}};">
+            <view class="tooltip-arrow {{selectedPoint.showBelow ? 'arrow-top' : ''}}"></view>
+            <view class="tooltip-content">
+              <text class="tooltip-value">{{selectedPoint.value}} mmol/L</text>
+              <text class="tooltip-time">{{selectedPoint.time}}</text>
+              <text class="tooltip-period">{{selectedPoint.period}}</text>
+            </view>
+          </view>
+
+          <!-- 滑动提示 -->
+          <view class="scroll-hint" wx:if="{{showScrollHint}}">
+            <text>← 左右滑动查看更多 →</text>
+          </view>
+        </block>
+
+        <!-- 无数据提示 -->
+        <view class="no-data-mask" wx:if="{{chartData.length === 0}}">
+          <text wx:if="{{currentTab === 0}}">点击右下角 "+" 记录今日血糖</text>
+          <text wx:else>暂无趋势数据</text>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 历史记录列表 -->
+    <view class="list-section">
+      <view class="section-header">
+        <view class="section-title">历史记录</view>
+      </view>
+
+      <block wx:if="{{displayRecords.length > 0}}">
+        <view class="history-item" wx:for="{{displayRecords}}" wx:key="id">
+          <view class="item-left">
+            <view class="time-box">
+              <text class="time-date">{{item.dateStr}}</text>
+              <text class="time-clock">{{item.timeStr}}</text>
+            </view>
+            <view class="period-tag">{{item.period}}</view>
+          </view>
+          <view class="item-right">
+            <text class="item-val">{{item.value}}</text>
+            <view class="item-dot {{item.value > 6.1 ? 'high' : (item.value < 3.9 ? 'low' : 'normal')}}"></view>
+          </view>
+        </view>
+
+        <!-- 加载更多按钮 -->
+        <view class="load-more" wx:if="{{hasMoreRecords}}" bindtap="loadMoreRecords">
+          <text class="load-more-text">加载更多</text>
+          <text class="load-more-icon">↓</text>
+        </view>
+
+        <view class="load-more-end" wx:else>
+          <text>已显示全部 {{displayRecords.length}} 条记录</text>
+        </view>
+      </block>
+
+      <view wx:else class="empty-state">
+        <image class="empty-img" src="/assets/images/empty_bg.png" mode="aspectFit"></image>
+        <text>{{filterPeriod ? '该筛选条件下暂无记录' : '暂无血糖记录'}}</text>
+      </view>
+    </view>
+
+    <view style="height: 150rpx;"></view>
+  </scroll-view>
+
+  <!-- 【新增】右下角悬浮添加按钮 (弹窗打开时隐藏) -->
+  <view class="fab-add-btn" wx:if="{{!showAddLayer}}" bindtap="openAddModal">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <!-- 3. 底部半屏弹窗 (内容保持不变) -->
+  <page-container 
+    show="{{showAddLayer}}" 
+    round="{{true}}" 
+    overlay="{{true}}" 
+    duration="{{300}}" 
+    position="bottom" 
+    custom-style="background-color: #f5f7fa; height: auto; border-radius: 30rpx 30rpx 0 0;"
+    bind:clickoverlay="closeAddModal"
+  >
+    <view class="popup-content">
+      <view class="popup-header">
+        <text class="ph-title">新增记录</text>
+        <view class="close-btn" bindtap="closeAddModal">×</view>
+      </view>
+
+      <view class="form-scroll">
+        <!-- OCR 功能暂时隐藏，后续开启取消注释即可
+        <view class="ocr-banner" bindtap="handleOCR">
+          <view class="ocr-content">
+            <image class="ocr-icon" src="/assets/images/icon_camera_white.png" mode="aspectFit"></image>
+            <view class="ocr-texts">
+              <text class="ocr-title">拍照智能识别</text>
+              <text class="ocr-desc">自动读取血糖仪数值</text>
+            </view>
+          </view>
+          <view class="ocr-arrow">></view>
+        </view>
+        -->
+
+        <view class="form-card">
+          <view class="input-row">
+            <text class="label">血糖值 (mmol/L)</text>
+            <input type="digit" class="val-input" placeholder="0.0" placeholder-class="ph" value="{{bgData.value}}" bindinput="onBgInput" focus="{{showAddLayer}}"/>
+          </view>
+          <picker mode="selector" range="{{periodOptions}}" bindchange="onPeriodPickerChange">
+            <view class="input-row">
+              <text class="label">时段</text>
+              <view class="picker-val">
+                <text class="{{bgData.period ? 'txt-dark' : 'txt-gray'}}">{{bgData.period || '请选择'}}</text>
+                <text class="arrow">></text>
+              </view>
+            </view>
+          </picker>
+          <picker mode="multiSelector" value="{{dateTimeIndex}}" range="{{dateTimeArray}}" bindchange="changeDateTime" bindcolumnchange="changeDateTimeColumn">
+            <view class="input-row no-border">
+              <text class="label">时间</text>
+              <view class="picker-val">
+                <text class="txt-dark">{{date}} {{time}}</text>
+                <text class="arrow">></text>
+              </view>
+            </view>
+          </picker>
+        </view>
+        <button class="save-btn" bindtap="saveRecord">保存记录</button>
+      </view>
+    </view>
+  </page-container>
+</view>

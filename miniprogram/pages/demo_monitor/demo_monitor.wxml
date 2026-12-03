@@ -1,0 +1,122 @@
+<!-- pages/quick_record/quick_record.wxml -->
+<view class="page-container">
+  
+  <!-- 导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack"><view class="back-icon"></view></view>
+    <view class="nav-center"><view class="nav-title">快速记录</view></view>
+    <view class="nav-right"></view>
+  </view>
+
+  <scroll-view scroll-y="true" class="page-scroll-view">
+    <view class="content-body">
+      
+      <block wx:for="{{timeSections}}" wx:key="id" wx:for-item="section">
+        <view class="time-card {{section.expanded ? 'expanded' : ''}}">
+          
+          <!-- 头部 -->
+          <view class="card-header" bindtap="toggleSection" data-id="{{section.id}}">
+            <view class="header-left">
+              <view class="time-icon"></view>
+              <view class="header-info">
+                <text class="section-title">{{section.title}}</text>
+                <text class="section-range">{{section.timeRange}}</text>
+              </view>
+            </view>
+            <view class="header-right">
+              <text class="status-tag {{section.status}}">{{section.status === 'done' ? '已记录' : '待录入'}}</text>
+              <view class="arrow {{section.expanded ? 'up' : ''}}"></view>
+            </view>
+          </view>
+
+          <!-- 展开内容区：同时包含血压和血糖 -->
+          <view class="card-content" wx:if="{{section.expanded}}">
+            
+            <!-- === 模块1: 血压记录 === -->
+            <view class="sub-module">
+              <view class="module-title-row">
+                <text class="module-title-green">血压记录</text> <!-- 绿色标题区分 -->
+                <view class="ocr-btn-green" catchtap="handleOCR" data-type="bp" data-section="{{section.id}}">
+                  <text>📷 拍照识别</text>
+                </view>
+              </view>
+              <view class="form-grid">
+                <view class="input-item">
+                  <text class="label">高压</text>
+                  <input class="input-mini" placeholder="-" value="{{formData[section.id + '_bp_high']}}" bindinput="onInput" data-field="{{section.id}}_bp_high" type="number"/>
+                </view>
+                <view class="input-item">
+                  <text class="label">低压</text>
+                  <input class="input-mini" placeholder="-" value="{{formData[section.id + '_bp_low']}}" bindinput="onInput" data-field="{{section.id}}_bp_low" type="number"/>
+                </view>
+                <view class="input-item">
+                  <text class="label">脉搏</text>
+                  <input class="input-mini" placeholder="-" value="{{formData[section.id + '_bp_pulse']}}" bindinput="onInput" data-field="{{section.id}}_bp_pulse" type="number"/>
+                </view>
+              </view>
+            </view>
+
+            <!-- 虚线分割 -->
+            <view class="dashed-divider"></view>
+
+            <!-- === 模块2: 血糖记录 === -->
+            <view class="sub-module">
+              <view class="module-title-row">
+                <text class="module-title-blue">血糖记录</text> <!-- 蓝色标题区分 -->
+                <view class="ocr-btn-blue" catchtap="handleOCR" data-type="bg" data-section="{{section.id}}">
+                  <text>📷 拍照识别</text>
+                </view>
+              </view>
+              <view class="form-single">
+                  <text class="label">血糖值</text>
+                  <input class="input-large" placeholder="0.0" value="{{formData[section.id + '_bg_value']}}" bindinput="onInput" data-field="{{section.id}}_bg_value" type="digit"/>
+                  <text class="unit">mmol/L</text>
+              </view>
+            </view>
+
+            <!-- 保存按钮 -->
+            <button class="save-btn-small" catchtap="saveSection" data-id="{{section.id}}">保存记录</button>
+
+          </view>
+        </view>
+      </block>
+
+      <!-- === 新增时段按钮 === -->
+      <view class="add-slot-btn" bindtap="openCustomModal">
+        <text class="plus-icon">+</text>
+        <text>添加自定义时间段</text>
+      </view>
+
+    </view>
+  </scroll-view>
+  <!-- ================= 新增：自定义添加弹窗 ================= -->
+  <view class="modal-mask" wx:if="{{showCustomModal}}" catchtouchmove="true">
+    <view class="modal-container">
+      <view class="modal-header">新增时间段</view>
+      
+      <view class="modal-body">
+        <!-- 1. 输入标题 -->
+        <view class="modal-input-group">
+          <text class="modal-label">时段名称</text>
+          <input class="modal-input" placeholder="例如：夜宵、运动后" placeholder-class="ph" value="{{tempTitle}}" bindinput="onTempTitleInput"/>
+        </view>
+
+        <!-- 2. 选择时间 -->
+        <view class="modal-input-group">
+          <text class="modal-label">大致时间</text>
+          <picker mode="time" value="{{tempTime}}" bindchange="onTempTimeChange">
+            <view class="modal-picker">
+              <text>{{tempTime}}</text>
+              <view class="arrow-right"></view>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="closeCustomModal">取消</button>
+        <button class="modal-btn confirm" bindtap="confirmAddSlot">确定添加</button>
+      </view>
+    </view>
+  </view>
+</view>

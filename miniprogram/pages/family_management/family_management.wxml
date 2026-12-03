@@ -1,0 +1,159 @@
+<!-- pages/family_management/family_management.wxml -->
+<view class="page-container">
+  <!-- 1. [核心] 使用标准化的自定义顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack">
+      <view class="back-btn"></view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">家庭管理</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. [核心] 可滚动的主内容区域 -->
+  <scroll-view scroll-y="true" class="main-content">
+    <view class="scroll-wrapper">
+      <!-- 家庭选择器与创建按钮 -->
+      <view class="family-selector-card">
+        <view class="section-title">我的家庭</view>
+        <view class="selector-row">
+          <picker class="family-picker" bindchange="onFamilyChange" value="{{currentFamilyIndex}}" range="{{families}}" range-key="name">
+            <view class="picker-content">
+              <image class="picker-icon" src="/assets/icons/family-icon.png"></image>
+              <text class="picker-text">{{families[currentFamilyIndex].name || '请选择家庭'}}</text>
+              <view class="picker-arrow"></view>
+            </view>
+          </picker>
+          <view class="header-actions">
+            <view class="create-family-btn" bindtap="showCreateFamilyDialog">创建</view>
+            <view class="delete-family-btn" wx:if="{{isOwner}}" bindtap="handleDeleteFamily">删除</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 成员列表 -->
+      <view class="member-list-card">
+        <view class="section-title">家庭成员</view>
+        <view class="add-member-inline-btn" bindtap="showAddMemberDialog">
+          <image class="add-icon" src="/assets/icons/addmember.jpg"></image>
+          <text>添加成员</text>
+        </view>
+        <!-- 成员列表 -->
+        <block wx:if="{{currentMembers.length > 0}}" wx:key="id">
+          <view class="member-list">
+            <block wx:for="{{currentMembers}}" wx:key="id">
+              <view class="member-item" bindtap="goToEditMember" data-memberid="{{item.id}}">
+                <image class="member-avatar" src="{{item.avatar_url || '/assets/icons/default-avatar.png'}}"></image>
+                <view class="member-info">
+                  <text class="member-name">{{item.name}}</text>
+                  <text class="member-relation">{{item.relationship}}</text>
+                </view>
+                <!-- 为非注册用户显示一个“邀请”按钮 -->
+                <view wx:if="{{!item.is_registered}}" class="invite-btn" bindtap="inviteMember" data-memberid="{{item.id}}">邀请</view>
+                <view 
+                  class="delete-member-btn" 
+                  wx:if="{{isOwner && item.relationship !== 'OWNER'}}" 
+                  catchtap="handleDeleteMember"
+                  data-memberid="{{item.id}}"
+                  data-membername="{{item.name}}"
+                >删除</view>
+              </view>
+            </block>
+          </view>
+        </block>
+        <!-- 空状态 -->
+        <view class="empty-members" wx:else>
+          <text>该家庭暂无成员，快去添加吧！</text>
+        </view>
+
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 3. [核心] 模态对话框 (Modal) 结构保持不变，它独立于页面布局 -->
+  <view class="modal-mask" wx:if="{{showDialog}}" bindtap="hideDialogs"></view>
+  <view class="modal-container" wx:if="{{showDialog}}">
+    <view class="modal-content" catchtap="doNothing">
+      <!-- 创建家庭 / 添加成员 的内容 -->
+      <!-- 模式一：创建家庭 -->
+      <block wx:if="{{dialogMode === 'createFamily'}}">
+        <view class="modal-mask" bindtap="hideDialogs"></view>
+        <view class="modal-container">
+          <view class="modal-content" catchtap="doNothing">
+            <view class="modal-title">创建新家庭</view>
+            <view class="modal-input-wrapper">
+              <input class="modal-input" placeholder="请输入家庭名称" value="{{newFamilyName}}" bindinput="onDialogInputChange" data-field="newFamilyName"/>
+            </view>
+            <view class="modal-actions">
+              <view class="modal-btn cancel" bindtap="hideDialogs">取消</view>
+              <view class="modal-btn confirm" bindtap="handleCreateFamily">确定</view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:if="{{dialogMode === 'addMember'}}">
+        <view class="bs-mask" bindtap="hideDialogs" wx:if="{{showAddMemberSheet}}"></view>
+        <view class="bs-container {{showAddMemberSheet ? 'show' : ''}}">
+          <!-- 1. 顶部操作栏 -->
+          <view class="bs-header">
+            <view class="bs-btn cancel" bindtap="hideDialogs">取消</view>
+            <text class="bs-title">添加新成员</text>
+            <view class="bs-btn confirm" bindtap="handleAddMember">确定</view>
+          </view>
+          <!-- 【核心】可滚动的表单区域 -->
+          <scroll-view scroll-y="true" class="modal-form-scroll">
+            <view class="form-item">
+              <text class="label">姓名 *</text>
+              <input class="input" placeholder="请输入成员的真实姓名" value="{{newMemberForm.name}}" bindinput="onFormInputChange" data-field="name"/>
+            </view>
+            <view class="form-item">
+              <text class="label">别名</text>
+              <input class="input" placeholder="家人对TA的称呼 (选填)" value="{{newMemberForm.alias}}" bindinput="onFormInputChange" data-field="alias"/>
+            </view>
+            <view class="form-item">
+              <text class="label">关系 *</text>
+              <!-- [核心修改] 1. 将 class 从 "picker" 改为 "picker-control" -->
+              <picker class="picker-control" bindchange="onRelationChange" value="{{relationOptionsIndex}}" range="{{relationOptions}}" range-key="label">
+                <!-- [核心修改] 2. 为 picker 的显示区域添加 placeholder 类，用于控制占位符颜色 -->
+                <view class="picker-display {{relationOptionsIndex == null ? 'placeholder' : ''}}">
+                  {{relationOptions[relationOptionsIndex].label || '请选择'}}
+                </view>
+              </picker>
+            </view>
+            <view class="form-item">
+              <text class="label">性别 *</text>
+              <radio-group class="gender-group" bindchange="onFormInputChange" data-field="gender">
+                <label><radio value="男" checked="{{newMemberForm.gender === '男'}}"/>男</label>
+                <label><radio value="女" checked="{{newMemberForm.gender === '女'}}"/>女</label>
+              </radio-group>
+            </view>
+            <view class="form-item">
+              <text class="label">出生日期 *</text>
+              <!-- [核心修改] 1. 将 class 从 "picker-display-birth" 改为 "picker-control" -->
+              <picker class="picker-control" mode="date" value="{{newMemberForm.birth_date}}" bindchange="onFormInputChange" data-field="birth_date">
+                <view class="picker-display {{!newMemberForm.birth_date ? 'placeholder' : ''}}">
+                  {{newMemberForm.birth_date || '请选择'}}
+                </view>
+              </picker>
+            </view>
+            <view class="form-item">
+              <text class="label">手机号</text>
+              <input class="input" type="number" placeholder="选填，方便成员登录认领" value="{{newMemberForm.phone}}" bindinput="onFormInputChange" data-field="phone"/>
+            </view>
+            <view class="form-item">
+              <text class="label">常住地 *</text>
+              <!-- [核心修改] 1. 将 class 从 "picker-display-place" 改为 "picker-control" -->
+              <picker class="picker-control" mode="region" value="{{[newMemberForm.province, newMemberForm.city, newMemberForm.district]}}" bindchange="onRegionChange">
+                <view class="picker-display {{!location ? 'placeholder' : ''}}">
+                  {{location || '请选择省市区'}}
+                </view>
+              </picker>
+            </view>
+          </scroll-view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,114 @@
+<!-- pages/test-results/test-results.wxml -->
+<view class="page-container">
+  <!-- 1. [核心] 使用标准化的自定义顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left" bindtap="goBack">
+      <view class="back-btn"></view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">检测结果</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. [核心] 可伸缩的主内容区域，内部根据状态切换显示 -->
+  <view class="main-content">
+    <!-- 状态1: 处理中 -->
+    <view class="status-page" wx:if="{{pageStatus === 'processing'}}">
+      <image class="status-icon" src="/assets/icons/transparent_loading.gif"></image>
+      <view class="status-title">报告正在生成中</view>
+      <view class="status-desc">请耐心等待，大约需要1-2分钟。您也可以稍后在“历史记录”中查看。</view>
+    </view>
+    
+    <!-- 状态2: 已失败 -->
+    <view class="status-page" wx:elif="{{pageStatus === 'failed'}}">
+      <image class="status-icon" src="/assets/icons/error-icon.png"></image>
+      <view class="status-title">图片识别失败</view>
+      <view class="status-desc">可能是由于拍摄角度、光线或图片模糊等原因导致，请您尝试重新拍摄。</view>
+      <button class="status-btn" bindtap="reTakePhoto">重新拍摄</button>
+    </view>
+
+    <!-- 状态3: 已完成 (显示完整报告) -->
+    <scroll-view scroll-y="true" class="scroll-view-content" wx:elif="{{pageStatus === 'completed'}}">
+      <view class="scroll-wrapper">
+        <!-- 检测结果卡片 -->
+        <view class="card">
+          <view class="card-header"><text class="card-title">检测结果</text></view>
+          <view class="card-content">
+            <view class="table">
+              <!-- 表头 -->
+              <view class="table-row header-row">
+                <view class="table-cell" style="width: 333rpx; display: flex; box-sizing: border-box">检测项目</view>
+                <view class="table-cell" style="width: 133rpx; display: flex; box-sizing: content-box">检测结果</view>
+                <view class="table-cell">等级</view>
+              </view>
+              <!-- 表格内容 -->
+              <block wx:for="{{testResults}}" wx:key="index">
+                <view class="table-row">
+                  <view class="table-cell">{{item.name}}</view>
+                  <view class="table-cell">{{item.levelText}}</view>
+                  <view class="table-cell">
+                    <view class="level-indicator" style="background-color: {{item.color}}"></view>
+                  </view>
+                </view>
+              </block>
+            </view>
+            <!-- 智能化总结 (不变) -->
+            <view class="result-summary" style="color: {{resultSummaryColor}};border-color: {{resultSummaryColor}};">
+              <text>{{resultSummaryText}}</text>
+            </view>
+            <!-- 操作按钮 (不变) 
+            <button 
+              class="mock-official-account-btn" 
+              bindtap="handleMockOfficialAccountClick"
+            style="width: 622rpx; height: 64rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">
+              关注敏检公众号获取最新慢病防诊治信息
+            </button>-->
+            <view class="action-buttons">
+              <button class="action-btn" bindtap="handleDownloadReport" style="width: 204rpx; height: 70rpx; display: flex; box-sizing: border-box; left: 0rpx; top: 0rpx">
+                <view class="btn-icon download-icon"></view>
+                <text>下载报告</text>
+              </button>
+              <button class="action-btn" bindtap="handlePreviousTest">
+                <view class="btn-icon file-icon"></view>
+                <text>前往检验</text>
+              </button>
+              <!-- 分享按钮：使用 open-type="share" 来触发分享 -->
+              <button class="action-btn" open-type="share">
+                <view class="btn-icon share-icon"></view>
+                <text>分享</text>
+              </button>
+            </view>
+          </view>
+        </view>
+        <!-- 报告预览卡片 -->
+        <view class="card">
+          <view class="card-header"><text class="card-title">检测报告预览:</text></view>
+          <view class="card-content">
+            <scroll-view scroll-y="true" class="image-preview-container">
+              <!-- 循环的数组名必须是 reportImageUrls -->
+              <block wx:if="{{reportImageUrls && reportImageUrls.length > 0}}">
+                <image 
+                  wx:for="{{reportImageUrls}}" 
+                  wx:for-item="imageUrl"
+                  wx:for-index="idx"
+                  wx:key="idx"
+                  src="{{imageUrl}}" 
+                  class="report-image"
+                  mode="widthFix"
+                  lazy-load="true"
+                  bindtap="handleImagePreview"
+                  data-src="{{imageUrl}}"
+                  data-urls="{{reportImageUrls}}"
+                ></image>
+              </block>
+              <view wx:else class="preview-placeholder">
+                <text>报告图片生成中...</text>
+              </view>
+            </scroll-view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

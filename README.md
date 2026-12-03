@@ -1,2 +1,1 @@
-# MJmini-app
-MJmini-app
+模条阅读微信小程序

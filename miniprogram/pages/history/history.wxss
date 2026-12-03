@@ -1,0 +1,86 @@
+/* pages/history/history.wxss */
+
+/* ================== 全局与布局 ================== */
+page, .page-container {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  font-family: -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================== 【标准】自定义导航栏样式 ================== */
+.custom-nav {
+  flex-shrink: 0; display: flex; justify-content: space-between; width: 100%;
+  padding: 0 32rpx; box-sizing: border-box; background-color: #00b9b3;
+  color: #fff; z-index: 100; /*padding-top: env(safe-area-inset-top);*/
+}
+.nav-left, .nav-right, .nav-center { height: 90rpx; display: flex; align-items: center; }
+.nav-left, .nav-right { width: 60rpx; }
+.nav-left { justify-content: flex-start; }
+.nav-center { flex: 1; justify-content: center; }
+.nav-title { font-size: 34rpx; font-weight: bold; }
+.back-btn {
+  width: 50rpx; height: 50rpx; background-color: #fff;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m15 18-6-6 6-6' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;
+}
+
+/* ================== 主要内容区 ================== */
+.main-content {
+  /* [核心] 占据页面剩余空间，并成为一个新的Flex容器 */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 选择器卡片 */
+.selector-card {
+  /* [核心] 高度固定，不被压缩 */
+  flex-shrink: 0;
+  padding: 32rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.selector-row { display: flex; align-items: center; gap: 16rpx; margin-bottom: 24rpx; }
+.selector-icon { width: 48rpx; height: 48rpx; }
+.family-picker { flex-grow: 1; }
+.picker-display { display: flex; justify-content: space-between; align-items: center; font-size: 34rpx; font-weight: bold; }
+.picker-arrow { width: 16rpx; height: 16rpx; border-right: 4rpx solid #ccc; border-bottom: 4rpx solid #ccc; transform: rotate(45deg); }
+/* 成员标签栏 */
+.member-tabs { white-space: nowrap; }
+.member-tab { display: inline-block; padding: 12rpx 28rpx; margin-right: 20rpx; border-radius: 30rpx; background-color: #e5e7eb; color: #555; font-size: 28rpx; transition: all 0.2s ease; }
+.member-tab.active { background-color: #00b9b3; color: #fff; font-weight: 500; }
+
+/* 记录列表 */
+.record-scroll-view {
+  /* [核心] 占据 main-content 内所有剩余空间 */
+  flex: 1;
+  height: 100%;
+}
+.record-list {
+  /* [改动] 不再需要计算高度，只需要内边距 */
+  padding: 24rpx 32rpx;
+  box-sizing: border-box;
+}
+.record-card { display: flex; align-items: center; background-color: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 24rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); }
+.record-thumbnail { width: 120rpx; height: 120rpx; border-radius: 12rpx; margin-right: 24rpx; background-color: #f0f0f0; }
+.record-info { flex: 1; display: flex; flex-direction: column; gap: 8rpx; }
+.record-title { font-size: 32rpx; font-weight: 500; color: #333; }
+.record-meta { display: flex; align-items: center; }
+.record-date { font-size: 26rpx; color: #888; }
+.record-status { font-size: 24rpx; margin-left: 20rpx; padding: 4rpx 12rpx; border-radius: 8rpx; }
+.record-arrow { width: 16rpx; height: 16rpx; border-right: 5rpx solid #ccc; border-top: 5rpx solid #ccc; transform: rotate(45deg); }
+/* 状态文本颜色 */
+.record-status.completed, .record-status.report_generated { color: #16a34a; background-color: #f0fdf4; }
+.record-status.pending, .record-status.processing { color: #f97316; background-color: #fff7ed; }
+.record-status.failed { color: #ef4444; background-color: #fef2f2; }
+/* 未完成卡片样式 */
+.record-card.incomplete .record-title { color: #999; }
+/* 空状态 */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 100rpx; }
+.empty-icon { width: 200rpx; height: 200rpx; margin-bottom: 40rpx; }
+.empty-text { font-size: 30rpx; color: #aaa; }
+.empty-btn { margin-top: 40rpx; background-color: #00b9b3; color: #fff; border-radius: 48rpx; height: 96rpx; line-height: 96rpx; padding: 0 60rpx; }

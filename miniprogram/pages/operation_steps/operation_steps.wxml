@@ -1,0 +1,41 @@
+<!-- pages/operation_steps/operation_steps.wxml -->
+<view class="page-container">
+  <!-- 1. 自定义顶部导航栏 (移除内联样式) -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-left"  bindtap="goBack">
+      <view class="back-btn"></view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">操作步骤</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 2. 可滚动的主内容区域 -->
+  <scroll-view scroll-y="true" class="main-content">
+    <view class="scroll-wrapper">
+      <!-- 使用 wx:for 动态生成卡片 (内容不变) -->
+      <block wx:for="{{stepImages}}" wx:key="index">
+        <view class="step-card">
+          <image class="step-image" src="{{item.src}}" mode="widthFix" lazy-load="true"></image>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <!-- 3. 底部固定的操作栏 (结构不变) -->
+  <view class="floating-bar">
+    <view class="bar-button side-video" bindtap="goToVideo">
+      <view class="btn-icon video-icon"></view>
+      <text class="btn-text">看视频</text>
+    </view>
+    <view class="bar-button main" bindtap="goToCameraPage">
+      <view class="btn-icon camera-icon"></view>
+      <text class="btn-text">拍照识别</text>
+    </view>
+    <view class="bar-button side-manual" bindtap="goToManualInput">
+      <view class="btn-icon manual-icon"></view>
+      <text class="btn-text">手动录入</text>
+    </view>
+  </view>
+</view>

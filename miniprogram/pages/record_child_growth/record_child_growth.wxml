@@ -1,0 +1,302 @@
+<!-- pages/record_child_growth/record_child_growth.wxml -->
+<view class="page-container">
+
+<!-- 1. 顶部导航栏 -->
+<view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+  <view class="nav-left" bindtap="goBack">
+    <view class="back-icon"></view>
+  </view>
+  <view class="nav-center">
+    <view class="nav-title">儿童成长记录</view>
+  </view>
+  <view class="nav-right"></view>
+</view>
+
+<!-- 2. 主内容区 -->
+<scroll-view scroll-y="true" class="page-scroll-view">
+
+  <!-- 顶部背景装饰 -->
+  <view class="header-bg"></view>
+
+  <!-- 悬浮的大卡片：成长仪表盘 -->
+  <view class="main-card dashboard-card">
+
+    <!-- 顶部状态栏：显示最新身高体重 -->
+    <view class="card-header">
+      <view class="stats-row">
+        <view class="stat-item">
+          <view class="stat-label">身高</view>
+          <view class="stat-value">
+            <text class="stat-num">{{historyList.length > 0 ? historyList[0].height : '--'}}</text>
+            <text class="stat-unit">cm</text>
+          </view>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <view class="stat-label">体重</view>
+          <view class="stat-value">
+            <text class="stat-num">{{historyList.length > 0 ? historyList[0].weight : '--'}}</text>
+            <text class="stat-unit">kg</text>
+          </view>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <view class="stat-label">BMI</view>
+          <view class="stat-value">
+            <text class="stat-num {{historyList.length > 0 && historyList[0].growth_status ? historyList[0].growth_status.code : ''}}">
+              {{historyList.length > 0 && historyList[0].bmi ? historyList[0].bmi : '--'}}
+            </text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 增长统计 -->
+      <view class="growth-summary" wx:if="{{stats.height_growth !== undefined}}">
+        <text class="growth-text">
+          近期增长：身高 <text class="growth-val {{stats.height_growth >= 0 ? 'positive' : 'negative'}}">{{stats.height_growth >= 0 ? '+' : ''}}{{stats.height_growth}}cm</text>
+          ，体重 <text class="growth-val {{stats.weight_growth >= 0 ? 'positive' : 'negative'}}">{{stats.weight_growth >= 0 ? '+' : ''}}{{stats.weight_growth}}kg</text>
+        </text>
+      </view>
+    </view>
+
+    <!-- 时间维度 Tab -->
+    <view class="period-tabs">
+      <view
+        class="tab-item {{currentTab === 0 ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-index="{{0}}">月</view>
+      <view
+        class="tab-item {{currentTab === 1 ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-index="{{1}}">半年</view>
+      <view
+        class="tab-item {{currentTab === 2 ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-index="{{2}}">年</view>
+      <view
+        class="tab-item {{currentTab === 3 ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-index="{{3}}">全部</view>
+    </view>
+
+    <!-- 图表区域 -->
+    <view class="chart-box">
+      <block wx:if="{{chartData.length > 0}}">
+        <!-- 图例 -->
+        <view class="chart-legend">
+          <view class="legend-item">
+            <view class="legend-dot height-dot"></view>
+            <text class="legend-text">身高(cm)</text>
+          </view>
+          <view class="legend-item">
+            <view class="legend-dot weight-dot"></view>
+            <text class="legend-text">体重(kg)</text>
+          </view>
+        </view>
+
+        <!-- 固定的Y轴刻度 - 身高 -->
+        <view class="y-axis-fixed left">
+          <text class="y-label" style="top: 0%;">{{yAxisHeightMax}}</text>
+          <text class="y-label" style="top: 50%;">{{yAxisHeightMid}}</text>
+          <text class="y-label" style="top: 100%;">{{yAxisHeightMin}}</text>
+        </view>
+
+        <!-- 固定的Y轴刻度 - 体重 -->
+        <view class="y-axis-fixed right">
+          <text class="y-label" style="top: 0%;">{{yAxisWeightMax}}</text>
+          <text class="y-label" style="top: 50%;">{{yAxisWeightMid}}</text>
+          <text class="y-label" style="top: 100%;">{{yAxisWeightMin}}</text>
+        </view>
+
+        <!-- 可横向滚动的图表区域 -->
+        <scroll-view
+          class="chart-scroll"
+          scroll-x="true"
+          scroll-left="{{scrollLeft}}"
+          bindscroll="onChartScroll"
+          show-scrollbar="{{false}}"
+          enhanced="{{true}}"
+          enable-flex="{{true}}">
+
+          <!-- 图表内容容器 -->
+          <view class="chart-container" style="width: {{chartWidth}}rpx;">
+
+            <!-- 网格线 -->
+            <view class="chart-grid">
+              <view class="grid-line" style="bottom: 0%;"></view>
+              <view class="grid-line" style="bottom: 25%;"></view>
+              <view class="grid-line" style="bottom: 50%;"></view>
+              <view class="grid-line" style="bottom: 75%;"></view>
+            </view>
+
+            <!-- 身高数据点 -->
+            <view
+              class="data-point height-point"
+              wx:for="{{chartPoints}}"
+              wx:key="index"
+              data-index="{{index}}"
+              data-type="height"
+              bindtap="onPointTap"
+              style="left: {{item.absoluteX}}rpx; bottom: {{item.heightY}}%;">
+              <view class="point-dot height-dot"></view>
+            </view>
+
+            <!-- 体重数据点 -->
+            <view
+              class="data-point weight-point"
+              wx:for="{{chartPoints}}"
+              wx:key="index"
+              data-index="{{index}}"
+              data-type="weight"
+              bindtap="onPointTap"
+              style="left: {{item.absoluteX}}rpx; bottom: {{item.weightY}}%;">
+              <view class="point-dot weight-dot"></view>
+            </view>
+
+            <!-- X轴时间标签 -->
+            <view class="x-axis">
+              <text
+                class="x-label"
+                wx:for="{{xAxisLabels}}"
+                wx:key="index"
+                style="left: {{item.absoluteX}}rpx;">
+                {{item.label}}
+              </text>
+            </view>
+          </view>
+        </scroll-view>
+
+        <!-- 数据提示框 -->
+        <view class="data-tooltip-fixed {{selectedPoint.showBelow ? 'tooltip-below' : ''}}"
+              wx:if="{{selectedPoint}}"
+              style="left: {{selectedPoint.screenX}}rpx; {{selectedPoint.showBelow ? 'top: 60%' : 'bottom: 60%'}};">
+          <view class="tooltip-arrow {{selectedPoint.showBelow ? 'arrow-top' : ''}}"></view>
+          <view class="tooltip-content">
+            <text class="tooltip-value">身高: {{selectedPoint.height}} cm</text>
+            <text class="tooltip-value">体重: {{selectedPoint.weight}} kg</text>
+            <text class="tooltip-bmi" wx:if="{{selectedPoint.bmi}}">BMI: {{selectedPoint.bmi}}</text>
+            <text class="tooltip-time">{{selectedPoint.time}}</text>
+          </view>
+        </view>
+
+        <!-- 滑动提示 -->
+        <view class="scroll-hint" wx:if="{{showScrollHint}}">
+          <text>← 左右滑动查看更多 →</text>
+        </view>
+      </block>
+
+      <!-- 无数据提示 -->
+      <view class="no-data-mask" wx:if="{{chartData.length === 0}}">
+        <text>点击右下角 "+" 记录成长数据</text>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 历史记录列表 -->
+  <view class="list-section">
+    <view class="section-header">
+      <view class="section-title">成长记录</view>
+    </view>
+
+    <block wx:if="{{displayRecords.length > 0}}">
+      <view class="history-item" wx:for="{{displayRecords}}" wx:key="id">
+        <view class="item-left">
+          <view class="time-box">
+            <text class="time-date">{{item.dateStr}}</text>
+            <text class="time-clock">{{item.timeStr}}</text>
+          </view>
+          <view class="growth-tag {{item.growth_status.code}}" wx:if="{{item.growth_status}}">
+            {{item.growth_status.label}}
+          </view>
+        </view>
+        <view class="item-right">
+          <view class="item-data">
+            <text class="data-val">{{item.height}}</text>
+            <text class="data-unit">cm</text>
+          </view>
+          <view class="item-data">
+            <text class="data-val">{{item.weight}}</text>
+            <text class="data-unit">kg</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 加载更多按钮 -->
+      <view class="load-more" wx:if="{{hasMoreRecords}}" bindtap="loadMoreRecords">
+        <text class="load-more-text">加载更多</text>
+        <text class="load-more-icon">↓</text>
+      </view>
+
+      <view class="load-more-end" wx:else>
+        <text>已显示全部 {{displayRecords.length}} 条记录</text>
+      </view>
+    </block>
+
+    <view wx:else class="empty-state">
+      <image class="empty-img" src="/assets/images/empty_bg.png" mode="aspectFit"></image>
+      <text>暂无成长记录</text>
+    </view>
+  </view>
+
+  <view style="height: 150rpx;"></view>
+</scroll-view>
+
+<!-- 右下角悬浮添加按钮 -->
+<view class="fab-add-btn" wx:if="{{!showAddLayer}}" bindtap="openAddModal">
+  <text class="fab-icon">+</text>
+</view>
+
+<!-- 3. 底部半屏弹窗 - 添加记录 -->
+<page-container
+  show="{{showAddLayer}}"
+  round="{{true}}"
+  overlay="{{true}}"
+  duration="{{300}}"
+  position="bottom"
+  custom-style="background-color: #f5f7fa; height: auto; border-radius: 30rpx 30rpx 0 0;"
+  bind:clickoverlay="closeAddModal"
+>
+  <view class="popup-content">
+    <view class="popup-header">
+      <text class="ph-title">新增记录</text>
+      <view class="close-btn" bindtap="closeAddModal">×</view>
+    </view>
+
+    <view class="form-scroll">
+      <view class="form-card">
+        <view class="input-row">
+          <text class="label">身高 (cm)</text>
+          <input type="digit" class="val-input" placeholder="请输入身高" placeholder-class="ph" value="{{formData.height}}" bindinput="onHeightInput" focus="{{showAddLayer}}"/>
+        </view>
+        <view class="input-row">
+          <text class="label">体重 (kg)</text>
+          <input type="digit" class="val-input" placeholder="请输入体重" placeholder-class="ph" value="{{formData.weight}}" bindinput="onWeightInput"/>
+        </view>
+        <view class="input-row">
+          <text class="label">头围 (cm)</text>
+          <input type="digit" class="val-input" placeholder="选填，适用于婴幼儿" placeholder-class="ph" value="{{formData.headCircumference}}" bindinput="onHeadInput"/>
+        </view>
+        <picker mode="multiSelector" value="{{dateTimeIndex}}" range="{{dateTimeArray}}" bindchange="changeDateTime" bindcolumnchange="changeDateTimeColumn">
+          <view class="input-row no-border">
+            <text class="label">时间</text>
+            <view class="picker-val">
+              <text class="txt-dark">{{date}} {{time}}</text>
+              <text class="arrow">></text>
+            </view>
+          </view>
+        </picker>
+      </view>
+
+      <!-- BMI 预览 -->
+      <view class="bmi-preview" wx:if="{{previewBMI}}">
+        <text class="bmi-preview-label">预计 BMI:</text>
+        <text class="bmi-preview-value {{previewGrowthStatus.code}}">{{previewBMI}}</text>
+        <text class="bmi-preview-tag {{previewGrowthStatus.code}}">{{previewGrowthStatus.label}}</text>
+      </view>
+
+      <button class="save-btn" bindtap="saveRecord">保存记录</button>
+    </view>
+  </view>
+</page-container>
+</view>
