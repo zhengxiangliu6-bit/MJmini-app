@@ -34,12 +34,14 @@
               <block wx:for="{{item.children}}" wx:for-item="child" wx:key="id">
                 <view class="action-card" bindtap="handleCardClick" data-page="{{child.targetPage}}" data-detectiontypeid="{{child.detectiontypeid}}">
                   <view class="card-text-content">
-                    <view class="card-title" style="color: {{child.color}};">{{child.title}}</view>
-                    <view class="card-subtitle">{{child.subtitle}}</view>
-                    <view class="card-desc">{{child.desc}}</view>
-                    <view class="card-button">{{child.buttonText}}</view>
+                    <view class="card-title">{{child.title}}</view>
+                    <view wx:if="{{child.subtitle}}" class="card-subtitle">{{child.subtitle}}</view>
+                    <view wx:if="{{child.desc}}" class="card-desc">{{child.desc}}</view>
                   </view>
-                  <image class="card-image" src="{{child.image}}" mode="widthFix"></image>
+                  <view class="card-button">
+                    <text>{{child.buttonText}}</text>
+                    <view class="card-chevron"></view>
+                  </view>
                 </view>
               </block>
             </view>

@@ -112,20 +112,23 @@
 }
 
 .action-card {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 20rpx;
-  padding: 24rpx;
-  border-radius: 18rpx;
-  background: #f2f8f7;
+  gap: 18rpx;
+  min-height: 112rpx;
+  padding: 22rpx 24rpx;
+  border: 1rpx solid #e3eeed;
+  border-radius: 16rpx;
+  background: #f7fbfa;
 }
 
 .action-card + .action-card {
-  margin-top: 14rpx;
+  margin-top: 12rpx;
 }
 
 .action-card:active {
-  background: #e3f3f1;
+  background: #e7f6f4;
 }
 
 .card-text-content {
@@ -134,39 +137,46 @@
 }
 
 .card-title {
+  color: #193534;
   font-size: 32rpx;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .card-subtitle {
   margin-top: 6rpx;
-  font-size: 27rpx;
-  color: #355354;
+  color: #415d5b;
+  font-size: 26rpx;
+  line-height: 1.45;
 }
 
 .card-desc {
-  margin-top: 10rpx;
+  margin-top: 8rpx;
+  color: #58716f;
   font-size: 24rpx;
-  line-height: 1.55;
-  color: #526c6d;
+  line-height: 1.5;
 }
 
 .card-button {
-  display: inline-block;
-  margin-top: 18rpx;
-  padding: 12rpx 22rpx;
-  border-radius: 14rpx;
-  background: #00b9b3;
-  color: #103b3a;
-  font-size: 26rpx;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 16rpx;
+  border-radius: 28rpx;
+  background: #e0f5f2;
+  color: #12635f;
+  font-size: 24rpx;
   font-weight: 600;
+  line-height: 1.4;
 }
 
-.card-image {
-  width: 132rpx;
-  flex-shrink: 0;
-  border-radius: 14rpx;
-  overflow: hidden;
+.card-chevron {
+  width: 10rpx;
+  height: 10rpx;
+  border-top: 3rpx solid currentColor;
+  border-right: 3rpx solid currentColor;
+  transform: rotate(45deg);
 }
 
 .footer {

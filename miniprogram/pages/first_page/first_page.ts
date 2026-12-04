@@ -23,9 +23,7 @@ Page({
             title: 'IgG即时居家检测',
             subtitle: '',
             desc: '',
-            buttonText: '进入 >',
-            image: '/assets/images/a2.jpg',
-            color: '#d946ef', // IgG 的颜色
+            buttonText: '进入',
             detectiontypeid: 'igg',
             targetPage: '/pages/operation_steps/operation_steps?template_id=igg_food_v1' // 跳转目标页面
           },
@@ -35,9 +33,7 @@ Page({
             title: 'IgE即时居家检测',
             subtitle: '',
             desc: '',
-            buttonText: '进入 >',
-            image: '/assets/images/a2.jpg',
-            color: '#DA8C36', // IgG 的颜色
+            buttonText: '进入',
             detectiontypeid: 'ige',
             targetPage: '/pages/operation_steps/operation_steps?template_id=ige_allergen_v1'// 跳转目标页面
           }
@@ -56,9 +52,7 @@ Page({
             title: '血糖监测',
             subtitle: '',
             desc: '',
-            buttonText: '记录 >',
-            image: '/assets/images/a2.jpg',
-            color: '#3B82F6', // 蓝色
+            buttonText: '记录',
             detectiontypeid: 'blood_sugar',
             targetPage: '/pages/member_select/member_select' // 暂时为空，功能开发中
           },
@@ -68,9 +62,7 @@ Page({
             title: '血压监测',
             subtitle: '',
             desc: '',
-            buttonText: '记录 >',
-            image: '/assets/images/a2.jpg',
-            color: '#16a34a', // 绿色
+            buttonText: '记录',
             detectiontypeid: 'blood_pressure',
             targetPage: '/pages/member_select/member_select' // 暂时为空，功能开发中
           }
@@ -88,9 +80,7 @@ Page({
             title: 'BMI监测',
             subtitle: '成人体重记录',
             desc: '',
-            buttonText: '记录 >',
-            image: '/assets/images/a2.jpg',
-            color: '#00b9b3', // 青绿色 - 与体重记录页面主题色一致
+            buttonText: '记录',
             detectiontypeid: 'weight',
             targetPage: '/pages/member_select/member_select'
           },
@@ -100,9 +90,7 @@ Page({
             title: '儿童成长监测',
             subtitle: '生长曲线记录',
             desc: '',
-            buttonText: '记录 >',
-            image: '/assets/images/a2.jpg',
-            color: '#f59e0b', // 琥珀色 (Amber) - 比较活泼适合儿童
+            buttonText: '记录',
             detectiontypeid: 'child_growth',
             targetPage: '/pages/member_select/member_select'
           }
@@ -120,9 +108,7 @@ Page({
             title: '总体过敏指数评估',
             subtitle: '',
             desc: '',
-            buttonText: '查看 >',
-            image: '/assets/images/a2.jpg',
-            color: '#06b6d4', // 青色 (Cyan)
+            buttonText: '查看',
             detectiontypeid: 'igg_history',
             targetPage: '' 
           },
@@ -132,9 +118,7 @@ Page({
             title: '婴儿过敏风险评估',
             subtitle: '',
             desc: '',
-            buttonText: '查看 >',
-            image: '/assets/images/a2.jpg',
-            color: '#06b6d4', 
+            buttonText: '查看',
             detectiontypeid: 'igg_history',
             targetPage: '' 
           },
@@ -144,9 +128,7 @@ Page({
             title: '糖尿病风险评估',
             subtitle: '',
             desc: '',
-            buttonText: '查看 >',
-            image: '/assets/images/a2.jpg',
-            color: '#06b6d4', // 青色 (Cyan)
+            buttonText: '查看',
             detectiontypeid: 'igg_history',
             targetPage: '' 
           },
@@ -156,9 +138,7 @@ Page({
             title: '婴幼儿成长营养风险评估',
             subtitle: '',
             desc: '',
-            buttonText: '查看 >',
-            image: '/assets/images/a2.jpg',
-            color: '#06b6d4', // 青色 (Cyan)
+            buttonText: '查看',
             detectiontypeid: 'igg_history',
             targetPage: '' 
           }

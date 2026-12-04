@@ -23,9 +23,7 @@ Page({
             title: '快速记录',
             subtitle: '',
             desc: '',
-            buttonText: '记录 >',
-            image: '/assets/images/a2.jpg',
-            color: '#3B82F6', // 蓝色
+            buttonText: '记录',
             detectiontypeid: 'quick_record',
             targetPage: '/pages/member_select/member_select' // 暂时为空，功能开发中
           },
@@ -35,9 +33,7 @@ Page({
             title: '全部历史记录',
             subtitle: '',
             desc: '',
-            buttonText: '进入 >',
-            image: '/assets/images/a2.jpg',
-            color: '#16a34a', // 绿色
+            buttonText: '进入',
             detectiontypeid: 'history',
             targetPage: '/pages/history/history' // 暂时为空，功能开发中
           }
