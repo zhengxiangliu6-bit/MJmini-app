@@ -14,33 +14,14 @@ App({
   },
 
   onLaunch() {
-    // 小程序启动时，获取系统信息
-    const systemInfo = wx.getSystemInfoSync();
-    
-    // 将状态栏高度存入全局数据
-    this.globalData.statusBarHeight = systemInfo.statusBarHeight;
+    const windowApi = wx as typeof wx & {
+      getWindowInfo?: () => { statusBarHeight?: number };
+    };
+    const windowInfo = typeof windowApi.getWindowInfo === 'function'
+      ? windowApi.getWindowInfo()
+      : wx.getSystemInfoSync();
+    this.globalData.statusBarHeight = windowInfo.statusBarHeight ?? 0;
 
-    // 1. 加载自定义字体
-    wx.loadFontFace({
-      // [核心] family 是你给这个字体起的名字，后续在 CSS 中会使用这个名字
-      family: 'AlibabaPuHuiTi', 
-      
-      // [核心] source 指向你的字体文件路径
-      // 注意：必须以 'url("...")' 的格式包裹
-      source: 'url("https://wxminiprogram.mjjktech.com:41536/down/mVAri8JvDPvI.ttf")',
-      
-      // [可选] 这是一个很好的习惯，可以帮助你调试
-      success: (res) => {
-        console.log('字体加载成功:', res.status)
-      },
-      fail: (err) => {
-        console.error('字体加载失败:', err.status, err.errMsg)
-      },
-      complete: () => {
-        console.log('字体加载完成，无论成功与否。')
-      }
-    });
-    
     // 启动时，先尝试用本地缓存的Token登录
     const accessToken = wx.getStorageSync('accessToken');
     if (accessToken) {
@@ -91,7 +72,7 @@ App({
         if (res.statusCode === 200) {
           // Token验证成功，我们的乐观假设是正确的。
           // 更新用户信息即可。登录状态已经是true，无需改变。
-          console.log('Token有效，用户信息已更新:', res.data);
+          console.log('Token有效，用户信息已更新');
           this.globalData.userInfo = res.data;
           this.globalData.accessToken = token;
           // (可选) 如果有页面需要等待用户信息更新，可以在这里通知
@@ -156,9 +137,8 @@ App({
       success: (res: any) => {
         if (res.statusCode === 200) {
           // Token有效，后端成功返回用户信息
-          console.log('Token有效，成功获取到用户信息:', res.data);
+          console.log('Token有效，成功获取到用户信息');
           this.globalData.userInfo = res.data;
-          console.log('globalData.userInfo内容：',this.globalData.userInfo)
           this.globalData.accessToken = token;
           if (this.globalData.userInfoReadyCallback) {
             this.globalData.userInfoReadyCallback(res.data);

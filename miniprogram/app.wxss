@@ -1,13 +1,6 @@
 /**app.wxss**/
 page {
-  /* 
-   * [核心] font-family 的工作方式是从左到右依次寻找字体。
-   * 1. 首先，它会寻找我们刚刚通过 JS 加载的 'AlibabaPuHuiTi' 字体。
-   * 2. 如果因为某些原因（如加载失败）找不到，它会继续向右寻找。
-   * 3. -apple-system, BlinkMacSystemFont 等是一系列备用字体，能优雅地适配 iOS 和 macOS 系统。
-   * 4. sans-serif 是最后的保障，确保在任何情况下都能显示一个无衬线字体，而不是宋体。
-   */
-  font-family: 'AlibabaPuHuiTi', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 .container {
   height: 100%;

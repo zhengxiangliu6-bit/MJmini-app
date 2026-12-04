@@ -27,9 +27,6 @@
     "pages/record_child_growth/record_child_growth"
   ],
   "permission": {
-    "scope.camera": {
-      "desc": "您的相机将用于拍摄检测条以进行分析"
-    },
     "scope.userLocation": {
       "desc": "您的位置信息将用于自动填充常住地区"
     }
