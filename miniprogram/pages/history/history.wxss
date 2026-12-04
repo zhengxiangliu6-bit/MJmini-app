@@ -4,7 +4,7 @@
 page, .page-container {
   height: 100vh;
   overflow: hidden;
-  background-color: #f8f9fa;
+  background-color: #f3f8f8;
   font-family: -apple-system, sans-serif;
   display: flex;
   flex-direction: column;
@@ -40,9 +40,11 @@ page, .page-container {
 .selector-card {
   /* [核心] 高度固定，不被压缩 */
   flex-shrink: 0;
-  padding: 32rpx;
+  margin: 24rpx 28rpx 0;
+  padding: 24rpx;
   background-color: #fff;
-  border-bottom: 1rpx solid #f0f0f0;
+  border: 1rpx solid #deebeb;
+  border-radius: 24rpx;
 }
 .selector-row { display: flex; align-items: center; gap: 16rpx; margin-bottom: 24rpx; }
 .selector-icon { width: 48rpx; height: 48rpx; }
@@ -58,21 +60,21 @@ page, .page-container {
 .record-scroll-view {
   /* [核心] 占据 main-content 内所有剩余空间 */
   flex: 1;
-  height: 100%;
+  height: 0;
 }
 .record-list {
   /* [改动] 不再需要计算高度，只需要内边距 */
-  padding: 24rpx 32rpx;
+  padding: 20rpx 28rpx calc(24rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
 }
-.record-card { display: flex; align-items: center; background-color: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 24rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); }
-.record-thumbnail { width: 120rpx; height: 120rpx; border-radius: 12rpx; margin-right: 24rpx; background-color: #f0f0f0; }
-.record-info { flex: 1; display: flex; flex-direction: column; gap: 8rpx; }
+.record-card { display: flex; align-items: center; background-color: #fff; border-radius: 22rpx; padding: 22rpx; margin-bottom: 16rpx; border: 1rpx solid #deebeb; }
+.record-thumbnail { flex-shrink: 0; width: 120rpx; height: 120rpx; border-radius: 12rpx; margin-right: 24rpx; background-color: #f0f0f0; }
+.record-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8rpx; }
 .record-title { font-size: 32rpx; font-weight: 500; color: #333; }
-.record-meta { display: flex; align-items: center; }
+.record-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8rpx 14rpx; }
 .record-date { font-size: 26rpx; color: #888; }
-.record-status { font-size: 24rpx; margin-left: 20rpx; padding: 4rpx 12rpx; border-radius: 8rpx; }
-.record-arrow { width: 16rpx; height: 16rpx; border-right: 5rpx solid #ccc; border-top: 5rpx solid #ccc; transform: rotate(45deg); }
+.record-status { font-size: 24rpx; padding: 4rpx 12rpx; border-radius: 8rpx; }
+.record-arrow { flex-shrink: 0; margin-left: 12rpx; width: 16rpx; height: 16rpx; border-right: 5rpx solid #ccc; border-top: 5rpx solid #ccc; transform: rotate(45deg); }
 /* 状态文本颜色 */
 .record-status.completed, .record-status.report_generated { color: #16a34a; background-color: #f0fdf4; }
 .record-status.pending, .record-status.processing { color: #f97316; background-color: #fff7ed; }
@@ -84,3 +86,4 @@ page, .page-container {
 .empty-icon { width: 200rpx; height: 200rpx; margin-bottom: 40rpx; }
 .empty-text { font-size: 30rpx; color: #aaa; }
 .empty-btn { margin-top: 40rpx; background-color: #00b9b3; color: #fff; border-radius: 48rpx; height: 96rpx; line-height: 96rpx; padding: 0 60rpx; }
+.record-card:active { background-color: #edf8f7; }

@@ -19,45 +19,32 @@
 
       <!-- 内容区容器 -->
       <view class="content-wrapper">
-        <!-- 透明占位块，将下方的白色卡片推到与背景图重叠的正确位置 -->
-        <view class="content-spacer"></view>
-        
-        <!-- 白色内容主卡片 -->
-        <view class="main-content-card">
-          <!-- 折叠项 -->
-          <block wx:for="{{accordionItems}}" wx:key="id">
-            <view class="accordion-item">
-              <view class="accordion-header" bindtap="toggleAccordion" data-id="{{item.id}}">
-                <view class="section-title">
-                  <view class="title-icon"></view>
-                  <text>{{item.title}}</text>
-                </view>
-                <view class="accordion-arrow {{item.expanded ? 'expanded' : ''}}"></view>
+        <!-- 折叠项 -->
+        <block wx:for="{{accordionItems}}" wx:key="id">
+          <view class="accordion-item">
+            <view class="accordion-header" bindtap="toggleAccordion" data-id="{{item.id}}">
+              <view class="section-title">
+                <view class="title-icon"></view>
+                <text>{{item.title}}</text>
               </view>
-
-              <view class="accordion-content {{item.expanded ? 'expanded' : ''}}">
-                <block wx:for="{{item.children}}" wx:for-item="child" wx:key="id">
-                  <view class="action-card" bindtap="handleCardClick" data-page="{{child.targetPage}}" data-detectiontypeid="{{child.detectiontypeid}}">
-                    <view class="card-text-content">
-                      <view class="card-title" style="color: {{child.color}};">{{child.title}}</view>
-                      <view class="card-subtitle">{{child.subtitle}}</view>
-                      <view class="card-desc">{{child.desc}}</view>
-                      <view class="card-button">{{child.buttonText}}</view>
-                    </view>
-                    <image class="card-image" src="{{child.image}}" mode="widthFix"></image>
-                  </view>
-                </block>
-              </view>
+              <view class="accordion-arrow {{item.expanded ? 'expanded' : ''}}"></view>
             </view>
-          </block>
 
-          <!-- 关注公众号 -->
-          <!--<view class="official-account-wrapper">
-            <official-account binderror="handleOfficialAccountError">
-              <view class="custom-official-btn">关注公众号，了解更多资讯</view>
-            </official-account>
-          </view>-->
-        </view>
+            <view class="accordion-content {{item.expanded ? 'expanded' : ''}}">
+              <block wx:for="{{item.children}}" wx:for-item="child" wx:key="id">
+                <view class="action-card" bindtap="handleCardClick" data-page="{{child.targetPage}}" data-detectiontypeid="{{child.detectiontypeid}}">
+                  <view class="card-text-content">
+                    <view class="card-title" style="color: {{child.color}};">{{child.title}}</view>
+                    <view class="card-subtitle">{{child.subtitle}}</view>
+                    <view class="card-desc">{{child.desc}}</view>
+                    <view class="card-button">{{child.buttonText}}</view>
+                  </view>
+                  <image class="card-image" src="{{child.image}}" mode="widthFix"></image>
+                </view>
+              </block>
+            </view>
+          </view>
+        </block>
       </view>
     </view>
     <view class="footer">
@@ -65,11 +52,6 @@
     </view>
   </scroll-view>
   
-  <!-- 3. 底部公司全称 (固定) -->
-  <!--<view class="footer">
-    <text class="footer-text-main">敏检健康科技 (厦门) 有限公司</text>
-  </view>-->
-
   <!-- 授权弹窗 (结构保持不变) -->
   <view class="auth-wrapper" wx:if="{{showAuthPanel}}">
     <view class="auth-panel-mask" bindtap="handleCancelAuth"></view>
