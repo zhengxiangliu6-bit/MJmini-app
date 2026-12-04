@@ -24,6 +24,7 @@ Page({
             subtitle: '',
             desc: '',
             buttonText: '记录',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'quick_record',
             targetPage: '/pages/member_select/member_select' // 暂时为空，功能开发中
           },
@@ -34,6 +35,7 @@ Page({
             subtitle: '',
             desc: '',
             buttonText: '进入',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'history',
             targetPage: '/pages/history/history' // 暂时为空，功能开发中
           }

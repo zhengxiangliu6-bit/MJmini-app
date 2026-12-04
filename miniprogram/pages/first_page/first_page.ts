@@ -24,6 +24,7 @@ Page({
             subtitle: '',
             desc: '',
             buttonText: '进入',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'igg',
             targetPage: '/pages/operation_steps/operation_steps?template_id=igg_food_v1' // 跳转目标页面
           },
@@ -34,6 +35,7 @@ Page({
             subtitle: '',
             desc: '',
             buttonText: '进入',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'ige',
             targetPage: '/pages/operation_steps/operation_steps?template_id=ige_allergen_v1'// 跳转目标页面
           }
@@ -53,6 +55,7 @@ Page({
             subtitle: '',
             desc: '',
             buttonText: '记录',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'blood_sugar',
             targetPage: '/pages/member_select/member_select' // 暂时为空，功能开发中
           },
@@ -63,6 +66,7 @@ Page({
             subtitle: '',
             desc: '',
             buttonText: '记录',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'blood_pressure',
             targetPage: '/pages/member_select/member_select' // 暂时为空，功能开发中
           }
@@ -81,6 +85,7 @@ Page({
             subtitle: '成人体重记录',
             desc: '',
             buttonText: '记录',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'weight',
             targetPage: '/pages/member_select/member_select'
           },
@@ -91,6 +96,7 @@ Page({
             subtitle: '生长曲线记录',
             desc: '',
             buttonText: '记录',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'child_growth',
             targetPage: '/pages/member_select/member_select'
           }
@@ -109,6 +115,7 @@ Page({
             subtitle: '',
             desc: '',
             buttonText: '查看',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'igg_history',
             targetPage: '' 
           },
@@ -119,6 +126,7 @@ Page({
             subtitle: '',
             desc: '',
             buttonText: '查看',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'igg_history',
             targetPage: '' 
           },
@@ -129,6 +137,7 @@ Page({
             subtitle: '',
             desc: '',
             buttonText: '查看',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'igg_history',
             targetPage: '' 
           },
@@ -139,6 +148,7 @@ Page({
             subtitle: '',
             desc: '',
             buttonText: '查看',
+            image: '/assets/images/a2.jpg',
             detectiontypeid: 'igg_history',
             targetPage: '' 
           }

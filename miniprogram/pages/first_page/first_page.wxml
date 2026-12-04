@@ -33,6 +33,7 @@
             <view class="accordion-content {{item.expanded ? 'expanded' : ''}}">
               <block wx:for="{{item.children}}" wx:for-item="child" wx:key="id">
                 <view class="action-card" bindtap="handleCardClick" data-page="{{child.targetPage}}" data-detectiontypeid="{{child.detectiontypeid}}">
+                  <image wx:if="{{child.image}}" class="card-image" src="{{child.image}}" mode="aspectFit"></image>
                   <view class="card-text-content">
                     <view class="card-title">{{child.title}}</view>
                     <view wx:if="{{child.subtitle}}" class="card-subtitle">{{child.subtitle}}</view>
